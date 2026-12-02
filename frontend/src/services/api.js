@@ -346,8 +346,62 @@ export function fetchScholarshipFilterOptions({ signal } = {}) {
 /* APPLICATION TRACKING API */
 
 // Get applications belonging to the logged-in student
-export function fetchApplications({ signal } = {}) {
-  return authRequest("applications/", { signal });
+export function fetchApplications({ signal, page } = {}) {
+  const query = page ? `?page=${encodeURIComponent(page)}` : "";
+  return authRequest(`applications/${query}`, { signal });
+}
+
+export async function fetchAllApplications({ signal } = {}) {
+  const applications = [];
+  const visitedPages = new Set();
+  let page = 1;
+  let hasNextPage = true;
+
+  while (hasNextPage) {
+    if (visitedPages.has(page)) {
+      throw new ApiError("The applications response contains a pagination loop.", {
+        status: 500,
+      });
+    }
+
+    visitedPages.add(page);
+    const response = await fetchApplications({
+      signal,
+      page: page === 1 ? undefined : page,
+    });
+
+    if (Array.isArray(response)) {
+      applications.push(...response);
+      hasNextPage = false;
+      continue;
+    }
+
+    if (!Array.isArray(response?.results)) {
+      throw new ApiError("The applications response has an unexpected format.", {
+        status: 500,
+        data: response,
+      });
+    }
+
+    applications.push(...response.results);
+    hasNextPage = Boolean(response.next);
+
+    if (hasNextPage) {
+      let nextPage;
+      try {
+        const nextUrl = new URL(response.next, `${API_BASE_URL}/`);
+        nextPage = Number(nextUrl.searchParams.get("page"));
+      } catch {
+        nextPage = NaN;
+      }
+
+      page = Number.isInteger(nextPage) && nextPage > page
+        ? nextPage
+        : page + 1;
+    }
+  }
+
+  return applications;
 }
 
 // Start tracking a scholarship

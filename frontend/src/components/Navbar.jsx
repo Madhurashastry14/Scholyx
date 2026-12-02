@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/auth.js";
 import LogoMark from "./LogoMark";
 
@@ -44,18 +44,48 @@ function Navbar() {
       </button>
 
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <Link to="/" onClick={closeMenu}>Home</Link>
-
-        <Link to="/scholarships" onClick={closeMenu}>
-          Scholarships
-        </Link>
-
-        <Link to="/about" onClick={closeMenu}>
-          About
-        </Link>
-
         {status === "authenticated" ? (
-          <div className="nav-user">
+          <>
+            <NavLink
+              to="/dashboard"
+              end
+              className={({ isActive }) =>
+                `nav-link${isActive ? " nav-link-active" : ""}`
+              }
+              onClick={closeMenu}
+            >
+              Dashboard
+            </NavLink>
+            <NavLink
+              to="/scholarships"
+              end
+              className={({ isActive }) =>
+                `nav-link${isActive ? " nav-link-active" : ""}`
+              }
+              onClick={closeMenu}
+            >
+              Scholarships
+            </NavLink>
+            <NavLink
+              to="/applications"
+              className={({ isActive }) =>
+                `nav-link${isActive ? " nav-link-active" : ""}`
+              }
+              onClick={closeMenu}
+            >
+              My Applications
+            </NavLink>
+            <NavLink
+              to="/profile"
+              className={({ isActive }) =>
+                `nav-link${isActive ? " nav-link-active" : ""}`
+              }
+              onClick={closeMenu}
+            >
+              My Profile
+            </NavLink>
+
+            <div className="nav-user">
             {firstName && (
               <span className="nav-user-name">
                 Hi, {firstName}
@@ -70,25 +100,35 @@ function Navbar() {
             >
               {loggingOut ? "Logging out..." : "Logout"}
             </button>
-          </div>
+            </div>
+          </>
         ) : status === "loading" ? null : (
-          <div className="nav-buttons">
-            <Link
-              to="/login"
-              className="login-btn"
-              onClick={closeMenu}
-            >
-              Login
+          <>
+            <Link to="/" onClick={closeMenu}>Home</Link>
+            <Link to="/scholarships" onClick={closeMenu}>
+              Scholarships
             </Link>
+            <Link to="/about" onClick={closeMenu}>
+              About
+            </Link>
+            <div className="nav-buttons">
+              <Link
+                to="/login"
+                className="login-btn"
+                onClick={closeMenu}
+              >
+                Login
+              </Link>
 
-            <Link
-              to="/register"
-              className="get-started-btn"
-              onClick={closeMenu}
-            >
-              Get Started
-            </Link>
-          </div>
+              <Link
+                to="/register"
+                className="get-started-btn"
+                onClick={closeMenu}
+              >
+                Get Started
+              </Link>
+            </div>
+          </>
         )}
       </div>
     </nav>

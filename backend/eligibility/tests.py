@@ -219,6 +219,20 @@ class EligibilityServiceTests(TestCase):
         result = evaluate_eligibility(self.scholarship, self.student)
         self.assertEqual(result["criteria"]["district"]["status"], "passed")
 
+    def test_district_matches_when_names_use_different_separators(self):
+        from scholarships.models import District
+
+        district = District.objects.create(
+            code="DAKSHINA_KANNADA",
+            name="Dakshina-Kannada",
+        )
+        self.scholarship.district.add(district)
+        self.student.district = "Dakshina Kannada"
+        self.student.save()
+
+        result = evaluate_eligibility(self.scholarship, self.student)
+        self.assertEqual(result["criteria"]["district"]["status"], "passed")
+
     def test_course_requirement_passes(self):
         from scholarships.models import Course
 

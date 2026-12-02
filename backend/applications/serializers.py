@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from django.utils import timezone
 from .models import Application
 
 
@@ -21,6 +22,11 @@ class ApplicationSerializer(serializers.ModelSerializer):
         ]
 
     def validate_scholarship(self, value):
+        if value.deadline < timezone.localdate():
+            raise serializers.ValidationError(
+                "This scholarship has expired and can no longer be tracked."
+            )
+
         request = self.context.get("request")
 
         if request and Application.objects.filter(

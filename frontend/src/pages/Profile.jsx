@@ -3,7 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import ProfileCompletion from "../components/ProfileCompletion";
 import { ApiError, fetchProfile, updateProfile } from "../services/api.js";
+import {
+  getAcademicScoreType,
+  getProfileFields,
+} from "../utils/profileCompletion.js";
 import "../styles/profile.css";
 
 const PROFILE_SECTIONS = [
@@ -181,6 +186,7 @@ const PROFILE_SECTIONS = [
 ];
 
 const ALL_FIELDS = PROFILE_SECTIONS.flatMap((section) => section.fields);
+const ACADEMIC_SCORE_TYPES = ["percentage", "cgpa"];
 
 const EMPTY_VALUES = Object.fromEntries(
   ALL_FIELDS.map(({ name }) => [name, ""]),
@@ -343,6 +349,17 @@ function getDisplayValue(field, value) {
   return value;
 }
 
+function getVisibleFields(section, academicScoreType) {
+  if (section.title !== "Academic information") {
+    return section.fields;
+  }
+
+  return section.fields.filter(
+    ({ name }) =>
+      !ACADEMIC_SCORE_TYPES.includes(name) || name === academicScoreType,
+  );
+}
+
 function Profile() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -354,6 +371,7 @@ function Profile() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("success");
   const [fieldErrors, setFieldErrors] = useState({});
+  const [academicScoreType, setAcademicScoreType] = useState("percentage");
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -368,6 +386,7 @@ function Profile() {
           const formValues = toFormValues(profile);
           setValues(formValues);
           setSavedValues(formValues);
+          setAcademicScoreType(getAcademicScoreType(formValues));
           setPageStatus("ready");
         }
       })
@@ -392,14 +411,6 @@ function Profile() {
     return () => controller.abort();
   }, [location, navigate, returnTo]);
 
-  const completedCount = ALL_FIELDS.filter(({ name }) => {
-    return values[name] !== "" && values[name] !== null;
-  }).length;
-
-  const completion = Math.round(
-    (completedCount / ALL_FIELDS.length) * 100,
-  );
-
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -407,6 +418,20 @@ function Profile() {
     setFieldErrors((current) => {
       const next = { ...current };
       delete next[name];
+      return next;
+    });
+    setMessage("");
+  };
+
+  const handleAcademicScoreTypeChange = (event) => {
+    const nextType = event.target.value;
+    const inactiveType = nextType === "percentage" ? "cgpa" : "percentage";
+
+    setAcademicScoreType(nextType);
+    setValues((current) => ({ ...current, [inactiveType]: "" }));
+    setFieldErrors((current) => {
+      const next = { ...current };
+      ACADEMIC_SCORE_TYPES.forEach((name) => delete next[name]);
       return next;
     });
     setMessage("");
@@ -421,6 +446,7 @@ function Profile() {
 
   const handleCancel = () => {
     setValues(savedValues);
+    setAcademicScoreType(getAcademicScoreType(savedValues));
     setFieldErrors({});
     setMessage("");
     setEditing(false);
@@ -451,6 +477,7 @@ function Profile() {
 
       setValues(updatedValues);
       setSavedValues(updatedValues);
+      setAcademicScoreType(getAcademicScoreType(updatedValues));
       setEditing(false);
       setMessage("Your profile has been updated successfully.");
       setMessageType("success");
@@ -593,40 +620,18 @@ function Profile() {
 
           {pageStatus === "ready" && (
             <>
-              <section className="profile-completion" aria-label="Profile completion">
-                <div className="profile-completion-header">
-                  <div>
-                    <h2>Profile completion</h2>
-                    <p>
-                      {completedCount} of {ALL_FIELDS.length} details provided
-                    </p>
-                  </div>
-                  <strong>{completion}%</strong>
-                </div>
-
-                <div
-                  className="profile-progress-track"
-                  role="progressbar"
-                  aria-valuenow={completion}
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-label="Profile completion percentage"
-                >
-                  <div
-                    className="profile-progress-fill"
-                    style={{ width: `${completion}%` }}
-                  />
-                </div>
-
-                <p className="profile-completion-note">
-                  Adding relevant details can help scholarship eligibility checks.
-                  Optional information can remain blank.
-                </p>
-              </section>
+              <ProfileCompletion
+                profile={values}
+                fields={getProfileFields(academicScoreType)}
+              />
 
               <form onSubmit={handleSubmit} noValidate>
                 {PROFILE_SECTIONS.map((section) => {
-                  const missingFields = section.fields.filter(
+                  const visibleFields = getVisibleFields(
+                    section,
+                    academicScoreType,
+                  );
+                  const missingFields = visibleFields.filter(
                     (field) => values[field.name] === "",
                   );
 
@@ -651,8 +656,36 @@ function Profile() {
                         )}
                       </div>
 
+                      {section.title === "Academic information" && editing && (
+                        <fieldset className="profile-score-choice">
+                          <legend>Academic score</legend>
+                          <div className="profile-score-options">
+                            {ACADEMIC_SCORE_TYPES.map((scoreType) => (
+                              <label
+                                className="profile-score-option"
+                                key={scoreType}
+                              >
+                                <input
+                                  type="radio"
+                                  name="academic-score-type"
+                                  value={scoreType}
+                                  checked={academicScoreType === scoreType}
+                                  onChange={handleAcademicScoreTypeChange}
+                                />
+                                <span>
+                                  {scoreType === "percentage"
+                                    ? "Percentage"
+                                    : "CGPA"}
+                                </span>
+                              </label>
+                            ))}
+                          </div>
+                          <p>Choose the format your institution uses.</p>
+                        </fieldset>
+                      )}
+
                       <div className="profile-form">
-                        {section.fields.map(renderField)}
+                        {visibleFields.map(renderField)}
                       </div>
                     </section>
                   );

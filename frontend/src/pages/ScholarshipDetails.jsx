@@ -183,6 +183,8 @@ function ScholarshipDetails() {
 
   const scholarship =
     requestState === "ready" ? result.scholarship : null;
+  const scholarshipExpired =
+    scholarship && getStatus(scholarship).className === "expired";
 
   const handleTrackApplication = async () => {
     if (authStatus !== "authenticated") {
@@ -422,13 +424,21 @@ function ScholarshipDetails() {
                   className="details-action-button details-action-muted"
                   onClick={handleTrackApplication}
                   disabled={
-                    authStatus === "loading" || tracking
+                    authStatus === "loading" || tracking || scholarshipExpired
                   }
                 >
-                  {tracking
-                    ? "Adding..."
-                    : "Track Application"}
+                  {scholarshipExpired
+                    ? "Tracking closed"
+                    : tracking
+                      ? "Adding..."
+                      : "Track Application"}
                 </button>
+
+                {scholarshipExpired && (
+                  <p className="application-unavailable" role="status">
+                    This scholarship has expired and can no longer be tracked.
+                  </p>
+                )}
 
                 {trackingNotice.id === id &&
                   trackingNotice.message && (

@@ -121,6 +121,10 @@ a:focus-visible > .logo-mark {
   color: var(--teal);
 }
 
+.nav-links > a.nav-link-active {
+  color: var(--dark-teal);
+}
+
 .nav-buttons {
   display: flex;
   align-items: center;

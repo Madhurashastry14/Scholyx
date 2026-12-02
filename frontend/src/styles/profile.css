@@ -207,6 +207,66 @@
   gap: 18px;
 }
 
+.profile-score-choice {
+  display: grid;
+  width: min(100%, 360px);
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+.profile-score-choice legend {
+  margin-bottom: 8px;
+  color: #142D4E;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.profile-score-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.profile-score-option {
+  position: relative;
+  display: grid;
+  min-height: 43px;
+  place-items: center;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #64748B;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-score-option:has(input:checked) {
+  border-color: #0D9488;
+  background: #F0FBF9;
+  color: #0F766E;
+}
+
+.profile-score-option:has(input:focus-visible) {
+  outline: 2px solid rgba(13, 148, 136, 0.35);
+  outline-offset: 2px;
+}
+
+.profile-score-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.profile-score-choice p {
+  color: #64748B;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .profile-field {
   display: grid;
   min-width: 0;

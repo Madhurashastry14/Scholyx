@@ -50,6 +50,33 @@ class ApplicationAPITests(APITestCase):
             self.student
         )
 
+    def test_cannot_track_expired_scholarship(self):
+        self.scholarship.deadline = date.today() - timedelta(days=1)
+        self.scholarship.save(update_fields=["deadline"])
+
+        response = self.client.post(
+            self.list_url,
+            {"scholarship": self.scholarship.id},
+            format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("expired", str(response.data["scholarship"][0]).lower())
+        self.assertEqual(Application.objects.count(), 0)
+
+    def test_can_track_scholarship_on_its_deadline(self):
+        self.scholarship.deadline = date.today()
+        self.scholarship.save(update_fields=["deadline"])
+
+        response = self.client.post(
+            self.list_url,
+            {"scholarship": self.scholarship.id},
+            format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Application.objects.count(), 1)
+
     def test_list_applications(self):
         Application.objects.create(
             student=self.student,

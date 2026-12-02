@@ -275,12 +275,17 @@ def check_district(scholarship, student):
             "reason": "Student district has not been provided.",
         }
 
-    student_value = student_district.strip().casefold()
+    student_value = _normalize_eligibility_value(student_district.strip())
 
     for district in allowed_districts:
         if (
-            (district.code and district.code.strip().casefold() == student_value)
-            or district.name.strip().casefold() == student_value
+            (
+                district.code
+                and _normalize_eligibility_value(district.code.strip())
+                == student_value
+            )
+            or _normalize_eligibility_value(district.name.strip())
+            == student_value
         ):
             return {
                 "status": "passed",

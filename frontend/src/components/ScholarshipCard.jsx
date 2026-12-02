@@ -10,6 +10,13 @@ function formatCourse(course) {
 
 function ScholarshipCard({ scholarship }) {
   const { id, name, provider, course, deadline } = scholarship;
+  const deadlineDate = deadline ? new Date(`${deadline}T00:00:00`) : null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const expired =
+    deadlineDate &&
+    !Number.isNaN(deadlineDate.getTime()) &&
+    deadlineDate < today;
 
   const details = [];
   const courseLabel = formatCourse(course);
@@ -24,7 +31,11 @@ function ScholarshipCard({ scholarship }) {
     <div className="scholarship-card">
       <div className="card-top">
         <span className="card-icon">🎓</span>
-        <span className="scholarship-status">Active</span>
+        <span
+          className={`scholarship-status${expired ? " scholarship-status-expired" : ""}`}
+        >
+          {expired ? "Expired" : "Active"}
+        </span>
       </div>
 
       <h3>{name}</h3>
