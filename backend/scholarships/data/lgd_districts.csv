@@ -1,0 +1,791 @@
+code,name,state
+LGD_1,Anantnag,Jammu And Kashmir
+LGD_2,Budgam,Jammu And Kashmir
+LGD_3,Baramulla,Jammu And Kashmir
+LGD_4,Doda,Jammu And Kashmir
+LGD_5,Jammu,Jammu And Kashmir
+LGD_6,Kargil,Ladakh
+LGD_7,Kathua,Jammu And Kashmir
+LGD_8,Kupwara,Jammu And Kashmir
+LGD_9,Leh Ladakh,Ladakh
+LGD_10,Poonch,Jammu And Kashmir
+LGD_11,Pulwama,Jammu And Kashmir
+LGD_12,Rajouri,Jammu And Kashmir
+LGD_13,Srinagar,Jammu And Kashmir
+LGD_14,Udhampur,Jammu And Kashmir
+LGD_15,Bilaspur,Himachal Pradesh
+LGD_16,Chamba,Himachal Pradesh
+LGD_17,Hamirpur,Himachal Pradesh
+LGD_18,Kangra,Himachal Pradesh
+LGD_19,Kinnaur,Himachal Pradesh
+LGD_20,Kullu,Himachal Pradesh
+LGD_21,Lahaul And Spiti,Himachal Pradesh
+LGD_22,Mandi,Himachal Pradesh
+LGD_23,Shimla,Himachal Pradesh
+LGD_24,Sirmaur,Himachal Pradesh
+LGD_25,Solan,Himachal Pradesh
+LGD_26,Una,Himachal Pradesh
+LGD_27,Amritsar,Punjab
+LGD_28,Bathinda,Punjab
+LGD_29,Faridkot,Punjab
+LGD_30,Fatehgarh Sahib,Punjab
+LGD_31,Ferozepur,Punjab
+LGD_32,Gurdaspur,Punjab
+LGD_33,Hoshiarpur,Punjab
+LGD_34,Jalandhar,Punjab
+LGD_35,Kapurthala,Punjab
+LGD_36,Ludhiana,Punjab
+LGD_37,Mansa,Punjab
+LGD_38,Moga,Punjab
+LGD_39,Sri Muktsar Sahib,Punjab
+LGD_40,Shahid Bhagat Singh Nagar,Punjab
+LGD_41,Patiala,Punjab
+LGD_42,Rupnagar,Punjab
+LGD_43,Sangrur,Punjab
+LGD_44,Chandigarh,Chandigarh
+LGD_45,Almora,Uttarakhand
+LGD_46,Bageshwar,Uttarakhand
+LGD_47,Chamoli,Uttarakhand
+LGD_48,Champawat,Uttarakhand
+LGD_49,Dehradun,Uttarakhand
+LGD_50,Haridwar,Uttarakhand
+LGD_51,Nainital,Uttarakhand
+LGD_52,Pauri Garhwal,Uttarakhand
+LGD_53,Pithoragarh,Uttarakhand
+LGD_54,Rudraprayag,Uttarakhand
+LGD_55,Tehri Garhwal,Uttarakhand
+LGD_56,Udham Singh Nagar,Uttarakhand
+LGD_57,Uttarkashi,Uttarakhand
+LGD_58,Ambala,Haryana
+LGD_59,Bhiwani,Haryana
+LGD_60,Faridabad,Haryana
+LGD_61,Fatehabad,Haryana
+LGD_62,Gurugram,Haryana
+LGD_63,Hisar,Haryana
+LGD_64,Jhajjar,Haryana
+LGD_65,Jind,Haryana
+LGD_66,Kaithal,Haryana
+LGD_67,Karnal,Haryana
+LGD_68,Kurukshetra,Haryana
+LGD_69,Mahendragarh,Haryana
+LGD_70,Panchkula,Haryana
+LGD_71,Panipat,Haryana
+LGD_72,Rewari,Haryana
+LGD_73,Rohtak,Haryana
+LGD_74,Sirsa,Haryana
+LGD_75,Sonipat,Haryana
+LGD_76,Yamunanagar,Haryana
+LGD_77,Central,Delhi
+LGD_78,East,Delhi
+LGD_79,New Delhi,Delhi
+LGD_80,North,Delhi
+LGD_81,North East,Delhi
+LGD_82,North West,Delhi
+LGD_83,South,Delhi
+LGD_84,South West,Delhi
+LGD_85,West,Delhi
+LGD_86,Ajmer,Rajasthan
+LGD_87,Alwar,Rajasthan
+LGD_88,Banswara,Rajasthan
+LGD_89,Baran,Rajasthan
+LGD_90,Barmer,Rajasthan
+LGD_91,Bharatpur,Rajasthan
+LGD_92,Bhilwara,Rajasthan
+LGD_93,Bikaner,Rajasthan
+LGD_94,Bundi,Rajasthan
+LGD_95,Chittorgarh,Rajasthan
+LGD_96,Churu,Rajasthan
+LGD_97,Dausa,Rajasthan
+LGD_98,Dholpur,Rajasthan
+LGD_99,Dungarpur,Rajasthan
+LGD_100,Ganganagar,Rajasthan
+LGD_101,Hanumangarh,Rajasthan
+LGD_102,Jaipur,Rajasthan
+LGD_103,Jaisalmer,Rajasthan
+LGD_104,Jalore,Rajasthan
+LGD_105,Jhalawar,Rajasthan
+LGD_106,Jhunjhunu,Rajasthan
+LGD_107,Jodhpur,Rajasthan
+LGD_108,Karauli,Rajasthan
+LGD_109,Kota,Rajasthan
+LGD_110,Nagaur,Rajasthan
+LGD_111,Pali,Rajasthan
+LGD_112,Rajsamand,Rajasthan
+LGD_113,Sawai Madhopur,Rajasthan
+LGD_114,Sikar,Rajasthan
+LGD_115,Sirohi,Rajasthan
+LGD_116,Tonk,Rajasthan
+LGD_117,Udaipur,Rajasthan
+LGD_118,Agra,Uttar Pradesh
+LGD_119,Aligarh,Uttar Pradesh
+LGD_120,Prayagraj,Uttar Pradesh
+LGD_121,Ambedkar Nagar,Uttar Pradesh
+LGD_122,Auraiya,Uttar Pradesh
+LGD_123,Azamgarh,Uttar Pradesh
+LGD_124,Baghpat,Uttar Pradesh
+LGD_125,Bahraich,Uttar Pradesh
+LGD_126,Ballia,Uttar Pradesh
+LGD_127,Balrampur,Uttar Pradesh
+LGD_128,Banda,Uttar Pradesh
+LGD_129,Bara Banki,Uttar Pradesh
+LGD_130,Bareilly,Uttar Pradesh
+LGD_131,Basti,Uttar Pradesh
+LGD_132,Bijnor,Uttar Pradesh
+LGD_133,Budaun,Uttar Pradesh
+LGD_134,Bulandshahr,Uttar Pradesh
+LGD_135,Chandauli,Uttar Pradesh
+LGD_136,Chitrakoot,Uttar Pradesh
+LGD_137,Deoria,Uttar Pradesh
+LGD_138,Etah,Uttar Pradesh
+LGD_139,Etawah,Uttar Pradesh
+LGD_140,Ayodhya,Uttar Pradesh
+LGD_141,Farrukhabad,Uttar Pradesh
+LGD_142,Fatehpur,Uttar Pradesh
+LGD_143,Firozabad,Uttar Pradesh
+LGD_144,Gautam Buddha Nagar,Uttar Pradesh
+LGD_145,Ghaziabad,Uttar Pradesh
+LGD_146,Ghazipur,Uttar Pradesh
+LGD_147,Gonda,Uttar Pradesh
+LGD_148,Gorakhpur,Uttar Pradesh
+LGD_149,Hamirpur,Uttar Pradesh
+LGD_150,Hardoi,Uttar Pradesh
+LGD_151,Jalaun,Uttar Pradesh
+LGD_152,Jaunpur,Uttar Pradesh
+LGD_153,Jhansi,Uttar Pradesh
+LGD_154,Amroha,Uttar Pradesh
+LGD_155,Kannauj,Uttar Pradesh
+LGD_156,Kanpur Dehat,Uttar Pradesh
+LGD_157,Kanpur Nagar,Uttar Pradesh
+LGD_158,Kaushambi,Uttar Pradesh
+LGD_159,Kheri,Uttar Pradesh
+LGD_160,Kushinagar,Uttar Pradesh
+LGD_161,Lalitpur,Uttar Pradesh
+LGD_162,Lucknow,Uttar Pradesh
+LGD_163,Hathras,Uttar Pradesh
+LGD_164,Mahrajganj,Uttar Pradesh
+LGD_165,Mahoba,Uttar Pradesh
+LGD_166,Mainpuri,Uttar Pradesh
+LGD_167,Mathura,Uttar Pradesh
+LGD_168,Mau,Uttar Pradesh
+LGD_169,Meerut,Uttar Pradesh
+LGD_170,Mirzapur,Uttar Pradesh
+LGD_171,Moradabad,Uttar Pradesh
+LGD_172,Muzaffarnagar,Uttar Pradesh
+LGD_173,Pilibhit,Uttar Pradesh
+LGD_174,Pratapgarh,Uttar Pradesh
+LGD_175,Rae Bareli,Uttar Pradesh
+LGD_176,Rampur,Uttar Pradesh
+LGD_177,Saharanpur,Uttar Pradesh
+LGD_178,Sant Kabir Nagar,Uttar Pradesh
+LGD_179,Bhadohi,Uttar Pradesh
+LGD_180,Shahjahanpur,Uttar Pradesh
+LGD_181,Shrawasti,Uttar Pradesh
+LGD_182,Siddharthnagar,Uttar Pradesh
+LGD_183,Sitapur,Uttar Pradesh
+LGD_184,Sonbhadra,Uttar Pradesh
+LGD_185,Sultanpur,Uttar Pradesh
+LGD_186,Unnao,Uttar Pradesh
+LGD_187,Varanasi,Uttar Pradesh
+LGD_188,Araria,Bihar
+LGD_189,Aurangabad,Bihar
+LGD_190,Banka,Bihar
+LGD_191,Begusarai,Bihar
+LGD_192,Bhagalpur,Bihar
+LGD_193,Bhojpur,Bihar
+LGD_194,Buxar,Bihar
+LGD_195,Darbhanga,Bihar
+LGD_196,Gaya,Bihar
+LGD_197,Gopalganj,Bihar
+LGD_198,Jamui,Bihar
+LGD_199,Jehanabad,Bihar
+LGD_200,Kaimur (Bhabua),Bihar
+LGD_201,Katihar,Bihar
+LGD_202,Khagaria,Bihar
+LGD_203,Kishanganj,Bihar
+LGD_204,Lakhisarai,Bihar
+LGD_205,Madhepura,Bihar
+LGD_206,Madhubani,Bihar
+LGD_207,Munger,Bihar
+LGD_208,Muzaffarpur,Bihar
+LGD_209,Nalanda,Bihar
+LGD_210,Nawada,Bihar
+LGD_211,Pashchim Champaran,Bihar
+LGD_212,Patna,Bihar
+LGD_213,Purbi Champaran,Bihar
+LGD_214,Purnia,Bihar
+LGD_215,Rohtas,Bihar
+LGD_216,Saharsa,Bihar
+LGD_217,Samastipur,Bihar
+LGD_218,Saran,Bihar
+LGD_219,Sheikhpura,Bihar
+LGD_220,Sheohar,Bihar
+LGD_221,Sitamarhi,Bihar
+LGD_222,Siwan,Bihar
+LGD_223,Supaul,Bihar
+LGD_224,Vaishali,Bihar
+LGD_225,Gangtok,Sikkim
+LGD_226,Mangan,Sikkim
+LGD_227,Namchi,Sikkim
+LGD_228,Gyalshing,Sikkim
+LGD_229,Changlang,Arunachal Pradesh
+LGD_230,Dibang Valley,Arunachal Pradesh
+LGD_231,East Kameng,Arunachal Pradesh
+LGD_232,East Siang,Arunachal Pradesh
+LGD_233,Kurung Kumey,Arunachal Pradesh
+LGD_234,Lohit,Arunachal Pradesh
+LGD_235,Lower Dibang Valley,Arunachal Pradesh
+LGD_236,Lower Subansiri,Arunachal Pradesh
+LGD_237,Papum Pare,Arunachal Pradesh
+LGD_238,Tawang,Arunachal Pradesh
+LGD_239,Tirap,Arunachal Pradesh
+LGD_240,Upper Siang,Arunachal Pradesh
+LGD_241,Upper Subansiri,Arunachal Pradesh
+LGD_242,West Kameng,Arunachal Pradesh
+LGD_243,West Siang,Arunachal Pradesh
+LGD_244,Dimapur,Nagaland
+LGD_245,Kohima,Nagaland
+LGD_246,Mokokchung,Nagaland
+LGD_247,Mon,Nagaland
+LGD_248,Phek,Nagaland
+LGD_249,Tuensang,Nagaland
+LGD_250,Wokha,Nagaland
+LGD_251,Zunheboto,Nagaland
+LGD_252,Bishnupur,Manipur
+LGD_253,Chandel,Manipur
+LGD_254,Churachandpur,Manipur
+LGD_255,Imphal East,Manipur
+LGD_256,Imphal West,Manipur
+LGD_257,Senapati,Manipur
+LGD_258,Tamenglong,Manipur
+LGD_259,Thoubal,Manipur
+LGD_260,Ukhrul,Manipur
+LGD_261,Aizawl,Mizoram
+LGD_262,Champhai,Mizoram
+LGD_263,Kolasib,Mizoram
+LGD_264,Lawngtlai,Mizoram
+LGD_265,Lunglei,Mizoram
+LGD_266,Mamit,Mizoram
+LGD_267,Siaha,Mizoram
+LGD_268,Serchhip,Mizoram
+LGD_269,Dhalai,Tripura
+LGD_270,North Tripura,Tripura
+LGD_271,South Tripura,Tripura
+LGD_272,West Tripura,Tripura
+LGD_273,East Garo Hills,Meghalaya
+LGD_274,East Khasi Hills,Meghalaya
+LGD_275,West Jaintia Hills,Meghalaya
+LGD_276,Ri Bhoi,Meghalaya
+LGD_277,South Garo Hills,Meghalaya
+LGD_278,West Garo Hills,Meghalaya
+LGD_279,West Khasi Hills,Meghalaya
+LGD_280,Barpeta,Assam
+LGD_281,Bongaigaon,Assam
+LGD_282,Cachar,Assam
+LGD_283,Darrang,Assam
+LGD_284,Dhemaji,Assam
+LGD_285,Dhubri,Assam
+LGD_286,Dibrugarh,Assam
+LGD_287,Goalpara,Assam
+LGD_288,Golaghat,Assam
+LGD_289,Hailakandi,Assam
+LGD_290,Jorhat,Assam
+LGD_291,Kamrup,Assam
+LGD_292,Karbi Anglong,Assam
+LGD_293,Sribhumi,Assam
+LGD_294,Kokrajhar,Assam
+LGD_295,Lakhimpur,Assam
+LGD_296,Marigaon,Assam
+LGD_297,Nagaon,Assam
+LGD_298,Nalbari,Assam
+LGD_299,Dima Hasao,Assam
+LGD_300,Sivasagar,Assam
+LGD_301,Sonitpur,Assam
+LGD_302,Tinsukia,Assam
+LGD_303,North 24 Parganas,West Bengal
+LGD_304,South 24 Parganas,West Bengal
+LGD_305,Bankura,West Bengal
+LGD_306,Purba Bardhaman,West Bengal
+LGD_307,Birbhum,West Bengal
+LGD_308,Cooch Behar,West Bengal
+LGD_309,Darjeeling,West Bengal
+LGD_310,Dakshin Dinajpur,West Bengal
+LGD_311,Uttar Dinajpur,West Bengal
+LGD_312,Hooghly,West Bengal
+LGD_313,Howrah,West Bengal
+LGD_314,Jalpaiguri,West Bengal
+LGD_315,Kolkata,West Bengal
+LGD_316,Malda,West Bengal
+LGD_317,Purba Medinipur,West Bengal
+LGD_318,Paschim Medinipur,West Bengal
+LGD_319,Murshidabad,West Bengal
+LGD_320,Nadia,West Bengal
+LGD_321,Purulia,West Bengal
+LGD_322,Bokaro,Jharkhand
+LGD_323,Chatra,Jharkhand
+LGD_324,Deoghar,Jharkhand
+LGD_325,Dhanbad,Jharkhand
+LGD_326,Dumka,Jharkhand
+LGD_327,East Singhbum,Jharkhand
+LGD_328,Garhwa,Jharkhand
+LGD_329,Giridih,Jharkhand
+LGD_330,Godda,Jharkhand
+LGD_331,Gumla,Jharkhand
+LGD_332,Hazaribagh,Jharkhand
+LGD_333,Jamtara,Jharkhand
+LGD_334,Koderma,Jharkhand
+LGD_335,Latehar,Jharkhand
+LGD_336,Lohardaga,Jharkhand
+LGD_337,Pakur,Jharkhand
+LGD_338,Palamu,Jharkhand
+LGD_339,Ranchi,Jharkhand
+LGD_340,Sahebganj,Jharkhand
+LGD_341,Saraikela Kharsawan,Jharkhand
+LGD_342,Simdega,Jharkhand
+LGD_343,West Singhbhum,Jharkhand
+LGD_344,Anugola,Odisha
+LGD_345,Balangir,Odisha
+LGD_346,Baleshwar,Odisha
+LGD_347,Baragada,Odisha
+LGD_348,Bhadrak,Odisha
+LGD_349,Boudh,Odisha
+LGD_350,Kataka,Odisha
+LGD_351,Debagada,Odisha
+LGD_352,Dhenkanal,Odisha
+LGD_353,Gajapati,Odisha
+LGD_354,Ganjam,Odisha
+LGD_355,Jagatsinghapur,Odisha
+LGD_356,Jajpur,Odisha
+LGD_357,Jharsuguda,Odisha
+LGD_358,Kalahandi,Odisha
+LGD_359,Kandhamala,Odisha
+LGD_360,Kendrapada,Odisha
+LGD_361,Kendujhar,Odisha
+LGD_362,Khordha,Odisha
+LGD_363,Koraput,Odisha
+LGD_364,Malkangiri,Odisha
+LGD_365,Mayurbhanj,Odisha
+LGD_366,Nabarangpur,Odisha
+LGD_367,Nayagada,Odisha
+LGD_368,Nuapada,Odisha
+LGD_369,Puri,Odisha
+LGD_370,Rayagada,Odisha
+LGD_371,Sambalpur,Odisha
+LGD_372,Subarnapur,Odisha
+LGD_373,Sundaragada,Odisha
+LGD_374,Bastar,Chhattisgarh
+LGD_375,Bilaspur,Chhattisgarh
+LGD_376,Dakshin Bastar Dantewada,Chhattisgarh
+LGD_377,Dhamtari,Chhattisgarh
+LGD_378,Durg,Chhattisgarh
+LGD_379,Janjgir-Champa,Chhattisgarh
+LGD_380,Jashpur,Chhattisgarh
+LGD_381,Uttar Bastar Kanker,Chhattisgarh
+LGD_382,Kabeerdham,Chhattisgarh
+LGD_383,Korba,Chhattisgarh
+LGD_384,Korea,Chhattisgarh
+LGD_385,Mahasamund,Chhattisgarh
+LGD_386,Raigarh,Chhattisgarh
+LGD_387,Raipur,Chhattisgarh
+LGD_388,Rajnandgaon,Chhattisgarh
+LGD_389,Surguja,Chhattisgarh
+LGD_390,Anuppur,Madhya Pradesh
+LGD_391,Ashoknagar,Madhya Pradesh
+LGD_392,Balaghat,Madhya Pradesh
+LGD_393,Barwani,Madhya Pradesh
+LGD_394,Betul,Madhya Pradesh
+LGD_395,Bhind,Madhya Pradesh
+LGD_396,Bhopal,Madhya Pradesh
+LGD_397,Burhanpur,Madhya Pradesh
+LGD_398,Chhatarpur,Madhya Pradesh
+LGD_399,Chhindwara,Madhya Pradesh
+LGD_400,Damoh,Madhya Pradesh
+LGD_401,Datia,Madhya Pradesh
+LGD_402,Dewas,Madhya Pradesh
+LGD_403,Dhar,Madhya Pradesh
+LGD_404,Dindori,Madhya Pradesh
+LGD_405,Khandwa (East Nimar),Madhya Pradesh
+LGD_406,Guna,Madhya Pradesh
+LGD_407,Gwalior,Madhya Pradesh
+LGD_408,Harda,Madhya Pradesh
+LGD_409,Narmadapuram,Madhya Pradesh
+LGD_410,Indore,Madhya Pradesh
+LGD_411,Jabalpur,Madhya Pradesh
+LGD_412,Jhabua,Madhya Pradesh
+LGD_413,Katni,Madhya Pradesh
+LGD_414,Khargone (West Nimar),Madhya Pradesh
+LGD_415,Mandla,Madhya Pradesh
+LGD_416,Mandsaur,Madhya Pradesh
+LGD_417,Morena,Madhya Pradesh
+LGD_418,Narsimhapur,Madhya Pradesh
+LGD_419,Neemuch,Madhya Pradesh
+LGD_420,Panna,Madhya Pradesh
+LGD_421,Raisen,Madhya Pradesh
+LGD_422,Rajgarh,Madhya Pradesh
+LGD_423,Ratlam,Madhya Pradesh
+LGD_424,Rewa,Madhya Pradesh
+LGD_425,Sagar,Madhya Pradesh
+LGD_426,Satna,Madhya Pradesh
+LGD_427,Sehore,Madhya Pradesh
+LGD_428,Seoni,Madhya Pradesh
+LGD_429,Shahdol,Madhya Pradesh
+LGD_430,Shajapur,Madhya Pradesh
+LGD_431,Sheopur,Madhya Pradesh
+LGD_432,Shivpuri,Madhya Pradesh
+LGD_433,Sidhi,Madhya Pradesh
+LGD_434,Tikamgarh,Madhya Pradesh
+LGD_435,Ujjain,Madhya Pradesh
+LGD_436,Umaria,Madhya Pradesh
+LGD_437,Vidisha,Madhya Pradesh
+LGD_438,Ahmedabad,Gujarat
+LGD_439,Amreli,Gujarat
+LGD_440,Anand,Gujarat
+LGD_441,Banas Kantha,Gujarat
+LGD_442,Bharuch,Gujarat
+LGD_443,Bhavnagar,Gujarat
+LGD_444,Dangs,Gujarat
+LGD_445,Dahod,Gujarat
+LGD_446,Gandhinagar,Gujarat
+LGD_447,Jamnagar,Gujarat
+LGD_448,Junagadh,Gujarat
+LGD_449,Kachchh,Gujarat
+LGD_450,Kheda,Gujarat
+LGD_451,Mahesana,Gujarat
+LGD_452,Narmada,Gujarat
+LGD_453,Navsari,Gujarat
+LGD_454,Panch Mahals,Gujarat
+LGD_455,Patan,Gujarat
+LGD_456,Porbandar,Gujarat
+LGD_457,Rajkot,Gujarat
+LGD_458,Sabar Kantha,Gujarat
+LGD_459,Surat,Gujarat
+LGD_460,Surendranagar,Gujarat
+LGD_461,Vadodara,Gujarat
+LGD_462,Valsad,Gujarat
+LGD_463,Daman,The Dadra And Nagar Haveli And Daman And Diu
+LGD_464,Diu,The Dadra And Nagar Haveli And Daman And Diu
+LGD_465,Dadra And Nagar Haveli,The Dadra And Nagar Haveli And Daman And Diu
+LGD_466,Ahilyanagar,Maharashtra
+LGD_467,Akola,Maharashtra
+LGD_468,Amravati,Maharashtra
+LGD_469,Chhatrapati Sambhajinagar,Maharashtra
+LGD_470,Beed,Maharashtra
+LGD_471,Bhandara,Maharashtra
+LGD_472,Buldhana,Maharashtra
+LGD_473,Chandrapur,Maharashtra
+LGD_474,Dhule,Maharashtra
+LGD_475,Gadchiroli,Maharashtra
+LGD_476,Gondia,Maharashtra
+LGD_477,Hingoli,Maharashtra
+LGD_478,Jalgaon,Maharashtra
+LGD_479,Jalna,Maharashtra
+LGD_480,Kolhapur,Maharashtra
+LGD_481,Latur,Maharashtra
+LGD_482,Mumbai,Maharashtra
+LGD_483,Mumbai Suburban,Maharashtra
+LGD_484,Nagpur,Maharashtra
+LGD_485,Nanded,Maharashtra
+LGD_486,Nandurbar,Maharashtra
+LGD_487,Nashik,Maharashtra
+LGD_488,Dharashiv,Maharashtra
+LGD_489,Parbhani,Maharashtra
+LGD_490,Pune,Maharashtra
+LGD_491,Raigad,Maharashtra
+LGD_492,Ratnagiri,Maharashtra
+LGD_493,Sangli,Maharashtra
+LGD_494,Satara,Maharashtra
+LGD_495,Sindhudurg,Maharashtra
+LGD_496,Solapur,Maharashtra
+LGD_497,Thane,Maharashtra
+LGD_498,Wardha,Maharashtra
+LGD_499,Washim,Maharashtra
+LGD_500,Yavatmal,Maharashtra
+LGD_501,Adilabad,Telangana
+LGD_502,Ananthapuramu,Andhra Pradesh
+LGD_503,Chittoor,Andhra Pradesh
+LGD_504,Y.S.R. Kadapa,Andhra Pradesh
+LGD_505,East Godavari,Andhra Pradesh
+LGD_506,Guntur,Andhra Pradesh
+LGD_507,Hyderabad,Telangana
+LGD_508,Karimnagar,Telangana
+LGD_509,Khammam,Telangana
+LGD_510,Krishna,Andhra Pradesh
+LGD_511,Kurnool,Andhra Pradesh
+LGD_512,Mahabubnagar,Telangana
+LGD_513,Medak,Telangana
+LGD_514,Nalgonda,Telangana
+LGD_515,Sri Potti Sriramulu Nellore,Andhra Pradesh
+LGD_516,Nizamabad,Telangana
+LGD_517,Prakasam,Andhra Pradesh
+LGD_518,Ranga Reddy,Telangana
+LGD_519,Srikakulam,Andhra Pradesh
+LGD_520,Visakhapatnam,Andhra Pradesh
+LGD_521,Vizianagaram,Andhra Pradesh
+LGD_522,Warangal,Telangana
+LGD_523,West Godavari,Andhra Pradesh
+LGD_524,Bagalkote,Karnataka
+LGD_525,Bengaluru Urban,Karnataka
+LGD_526,Bengaluru Rural,Karnataka
+LGD_527,Belagavi,Karnataka
+LGD_528,Ballari,Karnataka
+LGD_529,Bidar,Karnataka
+LGD_530,Vijayapura,Karnataka
+LGD_531,Chamarajanagar,Karnataka
+LGD_532,Chikkamagaluru,Karnataka
+LGD_533,Chitradurga,Karnataka
+LGD_534,Dakshina Kannada,Karnataka
+LGD_535,Davanagere,Karnataka
+LGD_536,Dharwad,Karnataka
+LGD_537,Gadag,Karnataka
+LGD_538,Kalaburagi,Karnataka
+LGD_539,Hassan,Karnataka
+LGD_540,Haveri,Karnataka
+LGD_541,Kodagu,Karnataka
+LGD_542,Kolar,Karnataka
+LGD_543,Koppal,Karnataka
+LGD_544,Mandya,Karnataka
+LGD_545,Mysuru,Karnataka
+LGD_546,Raichur,Karnataka
+LGD_547,Shivamogga,Karnataka
+LGD_548,Tumakuru,Karnataka
+LGD_549,Udupi,Karnataka
+LGD_550,Uttara Kannada,Karnataka
+LGD_551,North Goa,Goa
+LGD_552,South Goa,Goa
+LGD_553,Lakshadweep District,Lakshadweep
+LGD_554,Alappuzha,Kerala
+LGD_555,Ernakulam,Kerala
+LGD_556,Idukki,Kerala
+LGD_557,Kannur,Kerala
+LGD_558,Kasaragod,Kerala
+LGD_559,Kollam,Kerala
+LGD_560,Kottayam,Kerala
+LGD_561,Kozhikode,Kerala
+LGD_562,Malappuram,Kerala
+LGD_563,Palakkad,Kerala
+LGD_564,Pathanamthitta,Kerala
+LGD_565,Thiruvananthapuram,Kerala
+LGD_566,Thrissur,Kerala
+LGD_567,Wayanad,Kerala
+LGD_568,Chennai,Tamil Nadu
+LGD_569,Coimbatore,Tamil Nadu
+LGD_570,Cuddalore,Tamil Nadu
+LGD_571,Dharmapuri,Tamil Nadu
+LGD_572,Dindigul,Tamil Nadu
+LGD_573,Erode,Tamil Nadu
+LGD_574,Kancheepuram,Tamil Nadu
+LGD_575,Kanniyakumari,Tamil Nadu
+LGD_576,Karur,Tamil Nadu
+LGD_577,Krishnagiri,Tamil Nadu
+LGD_578,Madurai,Tamil Nadu
+LGD_579,Nagapattinam,Tamil Nadu
+LGD_580,Namakkal,Tamil Nadu
+LGD_581,Perambalur,Tamil Nadu
+LGD_582,Pudukkottai,Tamil Nadu
+LGD_583,Ramanathapuram,Tamil Nadu
+LGD_584,Salem,Tamil Nadu
+LGD_585,Sivaganga,Tamil Nadu
+LGD_586,Thanjavur,Tamil Nadu
+LGD_587,The Nilgiris,Tamil Nadu
+LGD_588,Theni,Tamil Nadu
+LGD_589,Thiruvallur,Tamil Nadu
+LGD_590,Thiruvarur,Tamil Nadu
+LGD_591,Tiruchirappalli,Tamil Nadu
+LGD_592,Tirunelveli,Tamil Nadu
+LGD_593,Tiruvannamalai,Tamil Nadu
+LGD_594,Thoothukkudi,Tamil Nadu
+LGD_595,Vellore,Tamil Nadu
+LGD_596,Viluppuram,Tamil Nadu
+LGD_597,Virudhunagar,Tamil Nadu
+LGD_598,Karaikal,Puducherry
+LGD_600,Puducherry,Puducherry
+LGD_602,South Andamans,Andaman And Nicobar Islands
+LGD_603,Nicobars,Andaman And Nicobar Islands
+LGD_604,Nuh,Haryana
+LGD_605,Barnala,Punjab
+LGD_606,Khunti,Jharkhand
+LGD_607,Ramgarh,Jharkhand
+LGD_608,S.A.S Nagar,Punjab
+LGD_609,Tarn Taran,Punjab
+LGD_610,Ariyalur,Tamil Nadu
+LGD_611,Arwal,Bihar
+LGD_612,Chirang,Assam
+LGD_613,Peren,Nagaland
+LGD_614,Kiphire,Nagaland
+LGD_615,Longleng,Nagaland
+LGD_616,Baksa,Assam
+LGD_617,Udalguri,Assam
+LGD_618,Kamrup Metro,Assam
+LGD_619,Palwal,Haryana
+LGD_620,Kishtwar,Jammu And Kashmir
+LGD_621,Ramban,Jammu And Kashmir
+LGD_622,Kulgam,Jammu And Kashmir
+LGD_623,Bandipora,Jammu And Kashmir
+LGD_624,Samba,Jammu And Kashmir
+LGD_625,Shopian,Jammu And Kashmir
+LGD_626,Ganderbal,Jammu And Kashmir
+LGD_627,Reasi,Jammu And Kashmir
+LGD_628,Anjaw,Arunachal Pradesh
+LGD_629,Pratapgarh,Rajasthan
+LGD_630,Chikkaballapura,Karnataka
+LGD_631,Bengaluru South,Karnataka
+LGD_632,North And Middle Andaman,Andaman And Nicobar Islands
+LGD_633,Kasganj,Uttar Pradesh
+LGD_634,Tiruppur,Tamil Nadu
+LGD_635,Yadgir,Karnataka
+LGD_636,Bijapur,Chhattisgarh
+LGD_637,Narayanpur,Chhattisgarh
+LGD_638,Singrauli,Madhya Pradesh
+LGD_639,Alirajpur,Madhya Pradesh
+LGD_640,Amethi,Uttar Pradesh
+LGD_641,Tapi,Gujarat
+LGD_642,Sukma,Chhattisgarh
+LGD_643,Kondagaon,Chhattisgarh
+LGD_644,Balodabazar-Bhatapara,Chhattisgarh
+LGD_645,Gariyaband,Chhattisgarh
+LGD_646,Balod,Chhattisgarh
+LGD_647,Mungeli,Chhattisgarh
+LGD_648,Surajpur,Chhattisgarh
+LGD_649,Balrampur-Ramanujganj,Chhattisgarh
+LGD_650,Bemetara,Chhattisgarh
+LGD_651,Fazilka,Punjab
+LGD_652,Khowai,Tripura
+LGD_653,Sepahijala,Tripura
+LGD_654,Gomati,Tripura
+LGD_655,Unakoti,Tripura
+LGD_656,North Garo Hills,Meghalaya
+LGD_657,East Jaintia Hills,Meghalaya
+LGD_658,South West Khasi Hills,Meghalaya
+LGD_659,Sambhal,Uttar Pradesh
+LGD_660,Shamli,Uttar Pradesh
+LGD_661,Hapur,Uttar Pradesh
+LGD_662,Pathankot,Punjab
+LGD_663,South West Garo Hills,Meghalaya
+LGD_664,Alipurduar,West Bengal
+LGD_665,Palghar,Maharashtra
+LGD_666,Longding,Arunachal Pradesh
+LGD_667,Agar-Malwa,Madhya Pradesh
+LGD_668,Chhotaudepur,Gujarat
+LGD_669,Mahisagar,Gujarat
+LGD_670,South East,Delhi
+LGD_672,Arvalli,Gujarat
+LGD_673,Morbi,Gujarat
+LGD_674,Devbhumi Dwarka,Gujarat
+LGD_675,Gir Somnath,Gujarat
+LGD_676,Botad,Gujarat
+LGD_677,Kra Daadi,Arunachal Pradesh
+LGD_678,Namsai,Arunachal Pradesh
+LGD_679,Siang,Arunachal Pradesh
+LGD_680,Nirmal,Telangana
+LGD_681,Jagitial,Telangana
+LGD_682,Peddapalli,Telangana
+LGD_683,Rajanna Sircilla,Telangana
+LGD_684,Mancherial,Telangana
+LGD_685,Kamareddy,Telangana
+LGD_686,Hanumakonda,Telangana
+LGD_687,Jayashankar Bhupalapally,Telangana
+LGD_688,Mahabubabad,Telangana
+LGD_689,Jangoan,Telangana
+LGD_690,Bhadradri Kothagudem,Telangana
+LGD_691,Sangareddy,Telangana
+LGD_692,Siddipet,Telangana
+LGD_693,Wanaparthy,Telangana
+LGD_694,Nagarkurnool,Telangana
+LGD_695,Jogulamba Gadwal,Telangana
+LGD_696,Suryapet,Telangana
+LGD_697,Yadadri Bhuvanagiri,Telangana
+LGD_698,Vikarabad,Telangana
+LGD_699,Kumuram Bheem Asifabad,Telangana
+LGD_700,Medchal Malkajgiri,Telangana
+LGD_701,Charkhi Dadri,Haryana
+LGD_702,Kalimpong,West Bengal
+LGD_703,Jhargram,West Bengal
+LGD_704,Paschim Bardhaman,West Bengal
+LGD_705,Biswanath,Assam
+LGD_706,Majuli,Assam
+LGD_707,South Salmara Mancachar,Assam
+LGD_708,Charaideo,Assam
+LGD_709,Hojai,Assam
+LGD_710,West Karbi Anglong,Assam
+LGD_711,Kakching,Manipur
+LGD_712,Kangpokpi,Manipur
+LGD_713,Jiribam,Manipur
+LGD_714,Noney,Manipur
+LGD_715,Pherzawl,Manipur
+LGD_716,Tengnoupal,Manipur
+LGD_717,Kamjong,Manipur
+LGD_718,Kamle,Arunachal Pradesh
+LGD_719,Lower Siang,Arunachal Pradesh
+LGD_720,Mulugu,Telangana
+LGD_721,Narayanpet,Telangana
+LGD_722,Niwari,Madhya Pradesh
+LGD_723,Pakke Kessang,Arunachal Pradesh
+LGD_724,Leparada,Arunachal Pradesh
+LGD_725,Shi Yomi,Arunachal Pradesh
+LGD_726,Hnahthial,Mizoram
+LGD_727,Saitual,Mizoram
+LGD_728,Khawzawl,Mizoram
+LGD_729,Kallakurichi,Tamil Nadu
+LGD_730,Chengalpattu,Tamil Nadu
+LGD_731,Ranipet,Tamil Nadu
+LGD_732,Tirupathur,Tamil Nadu
+LGD_733,Tenkasi,Tamil Nadu
+LGD_734,Gaurela-Pendra-Marwahi,Chhattisgarh
+LGD_735,Mayiladuthurai,Tamil Nadu
+LGD_736,Noklak,Nagaland
+LGD_737,Malerkotla,Punjab
+LGD_738,Vijayanagara,Karnataka
+LGD_739,Bajali,Assam
+LGD_740,Eastern West Khasi Hills,Meghalaya
+LGD_741,Pakyong,Sikkim
+LGD_742,Soreng,Sikkim
+LGD_743,Parvathipuram Manyam,Andhra Pradesh
+LGD_744,Anakapalli,Andhra Pradesh
+LGD_745,Alluri Sitharama Raju,Andhra Pradesh
+LGD_746,Kakinada,Andhra Pradesh
+LGD_747,Dr. B.R. Ambedkar Konaseema,Andhra Pradesh
+LGD_748,Eluru,Andhra Pradesh
+LGD_749,Ntr,Andhra Pradesh
+LGD_750,Bapatla,Andhra Pradesh
+LGD_751,Palnadu,Andhra Pradesh
+LGD_752,Tirupati,Andhra Pradesh
+LGD_753,Annamayya,Andhra Pradesh
+LGD_754,Sri Sathya Sai,Andhra Pradesh
+LGD_755,Nandyal,Andhra Pradesh
+LGD_756,Tamulpur,Assam
+LGD_757,Tseminyu,Nagaland
+LGD_758,Chumoukedima,Nagaland
+LGD_759,Khairagarh-Chhuikhadan-Gandai,Chhattisgarh
+LGD_760,Manendragarh-Chirmiri-Bharatpur(M C B),Chhattisgarh
+LGD_761,Mohla-Manpur-Ambagarh Chouki,Chhattisgarh
+LGD_762,Sakti,Chhattisgarh
+LGD_763,Sarangarh-Bilaigarh,Chhattisgarh
+LGD_764,Niuland,Nagaland
+LGD_765,Shamator,Nagaland
+LGD_766,MAUGANJ,Madhya Pradesh
+LGD_767,Deeg,Rajasthan
+LGD_768,Didwana-Kuchaman,Rajasthan
+LGD_770,Khairthal-Tijara,Rajasthan
+LGD_772,Phalodi,Rajasthan
+LGD_774,Beawar,Rajasthan
+LGD_775,Balotra,Rajasthan
+LGD_777,Salumbar,Rajasthan
+LGD_782,Kotputli-Behror,Rajasthan
+LGD_784,Maihar,Madhya Pradesh
+LGD_785,Pandhurna,Madhya Pradesh
+LGD_786,Keyi Panyor,Arunachal Pradesh
+LGD_787,Bichom,Arunachal Pradesh
+LGD_788,Meluri,Nagaland
+LGD_789,Vav-Tharad,Gujarat
+LGD_790,Markapuram,Andhra Pradesh
+LGD_791,Polavaram,Andhra Pradesh
+LGD_792,Hansi,Haryana
+LGD_793,Kushavati,Goa
+LGD_794,Outer North,Delhi
+LGD_795,Old Delhi,Delhi
+LGD_796,Central North,Delhi
+LGD_797,Sham,Ladakh
+LGD_798,Changthang,Ladakh
+LGD_799,Nubra,Ladakh
+LGD_800,Zanskar,Ladakh
+LGD_801,Drass,Ladakh
+LGD_802,Sankoo,Ladakh

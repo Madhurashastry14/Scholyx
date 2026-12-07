@@ -2,6 +2,7 @@ from datetime import date
 
 VALUE_EQUIVALENCE_GROUPS = {
     "course": (("BE_BTECH", "ENGG", "ENGINEERING"),),
+    "district": (("DAKSHINA_KANNADA", "DK"),),
 }
 
 
@@ -35,7 +36,7 @@ def _matches_profile_value(student, field_name, option):
     normalized_student_value = _normalize_eligibility_value(
         student_value.strip()
     )
-    for code, label in student._meta.get_field(field_name).choices:
+    for code, label in student._meta.get_field(field_name).choices or ():
         if _normalize_eligibility_value(code) == normalized_student_value:
             profile_values.append(label)
             break
@@ -275,18 +276,8 @@ def check_district(scholarship, student):
             "reason": "Student district has not been provided.",
         }
 
-    student_value = _normalize_eligibility_value(student_district.strip())
-
     for district in allowed_districts:
-        if (
-            (
-                district.code
-                and _normalize_eligibility_value(district.code.strip())
-                == student_value
-            )
-            or _normalize_eligibility_value(district.name.strip())
-            == student_value
-        ):
+        if _matches_profile_value(student, "district", district):
             return {
                 "status": "passed",
                 "reason": f"Student district {student_district} is accepted.",

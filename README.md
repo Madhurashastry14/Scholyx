@@ -117,10 +117,11 @@ DB_PORT=3306
 
 Create the `scholyx` database in MySQL if it does not already exist.
 
-Run the database migrations:
+Run the database migrations and populate the scholarship eligibility pickers:
 
 ```bash
 python manage.py migrate
+python manage.py seed_eligibility_options
 ```
 
 Start the Django development server:

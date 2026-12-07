@@ -1,4 +1,6 @@
 from django.contrib import admin
+
+from .option_catalog import district_option_label
 from .models import (
 	Branch,
 	Category,
@@ -23,6 +25,16 @@ class ScholarshipAdmin(admin.ModelAdmin):
 	filter_horizontal = ("category", "state", "district", "course", "branch")
 	date_hierarchy = "deadline"
 	inlines = (RequiredDocumentInline,)
+
+	def formfield_for_dbfield(self, db_field, request, **kwargs):
+		field = super().formfield_for_dbfield(db_field, request, **kwargs)
+		if field is not None and db_field.name in self.filter_horizontal:
+			field.widget.can_add_related = False
+			field.widget.can_change_related = False
+			field.widget.can_delete_related = False
+			if db_field.name == "district":
+				field.label_from_instance = district_option_label
+		return field
 
 
 @admin.register(RequiredDocument)

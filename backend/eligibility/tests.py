@@ -233,6 +233,18 @@ class EligibilityServiceTests(TestCase):
         result = evaluate_eligibility(self.scholarship, self.student)
         self.assertEqual(result["criteria"]["district"]["status"], "passed")
 
+    def test_dakshina_kannada_matches_legacy_dk_option(self):
+        from scholarships.models import District
+
+        district = District.objects.get(code__iexact="DK")
+        self.assertEqual(district.name, "Dakshina Kannada")
+        self.scholarship.district.add(district)
+        for value, expected in (("Dakshina Kannada", "passed"), ("D.K.", "passed"), ("Udupi", "failed")):
+            with self.subTest(district=value):
+                self.student.district = value
+                result = evaluate_eligibility(self.scholarship, self.student)
+                self.assertEqual(result["criteria"]["district"]["status"], expected)
+
     def test_course_requirement_passes(self):
         from scholarships.models import Course
 
