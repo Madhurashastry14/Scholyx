@@ -461,3 +461,78 @@ class ScholarshipFilterOptionsTests(APITestCase):
                 {"value": "WB", "label": "West Bengal"},
             ],
         )
+
+
+class ScholarshipJSONImportTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+
+        self.user = get_user_model().objects.create_superuser(username="importer", password="test-password")
+        self.client.force_login(self.user)
+        self.url = reverse("admin:scholarships_scholarship_import_json")
+
+    def test_upload_prefills_review_and_saves_only_an_edited_draft(self):
+        import json
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        district = District.objects.get(code__iexact="DK")
+        payload = {
+            "name": "Imported award", "provider": "Foundation", "description": "Scholarship under review",
+            "amount": "50000.00", "deadline": "2027-12-31", "status": "active",
+            "district": ["dakshina kannada"], "minimum_percentage": 75,
+            "required_documents": [{"name": "Marks sheet", "description": "Latest copy", "is_mandatory": False}],
+        }
+        changelist = self.client.get(reverse("admin:scholarships_scholarship_changelist"))
+        self.assertContains(changelist, self.url)
+        upload = SimpleUploadedFile("scholarship.json", json.dumps(payload).encode("utf-8"))
+        response = self.client.post(self.url, {"json_file": upload}, follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Scholarship.objects.exists())
+        self.assertFalse(RequiredDocument.objects.exists())
+        form = response.context["adminform"].form
+        self.assertEqual(form.initial["district"], [district.pk])
+        self.assertEqual(form.initial["minimum_percentage"], 75)
+        inline = response.context["inline_admin_formsets"][0].formset
+        self.assertEqual(inline.forms[0].initial["name"], "Marks sheet")
+        review_url = response.redirect_chain[-1][0]
+
+        post = {field: str(payload[field]) for field in ("provider", "description", "amount", "deadline")}
+        post.update({
+            "name": "Reviewed award", "district": [district.pk], "minimum_percentage": "75",
+            "status": "active",
+            "required_documents-TOTAL_FORMS": "1", "required_documents-INITIAL_FORMS": "0",
+            "required_documents-0-name": "Marks sheet", "required_documents-0-description": "Latest copy",
+            "_save": "Save",
+        })
+        response = self.client.post(review_url, post)
+        self.assertEqual(response.status_code, 302)
+        scholarship = Scholarship.objects.get()
+        self.assertEqual(scholarship.name, "Reviewed award")
+        self.assertEqual(scholarship.status, Scholarship.Status.DRAFT)
+        self.assertEqual(scholarship.district.get(), district)
+        self.assertEqual(scholarship.minimum_percentage, 75)
+        document = scholarship.required_documents.get()
+        self.assertEqual(document.name, "Marks sheet")
+        self.assertFalse(document.is_mandatory)
+        self.assertEqual(self.client.get(reverse("scholarship-detail", args=[scholarship.pk])).status_code, 404)
+        self.client.post(review_url, post)
+        self.assertEqual(Scholarship.objects.count(), 1)
+
+    def test_invalid_json_and_missing_lookup_are_reported(self):
+        response = self.client.post(self.url, {"json_text": "{"})
+        self.assertContains(response, "Invalid JSON")
+        response = self.client.post(self.url, {"json_text": """
+            {"name": "Award", "provider": "Provider", "description": "Description",
+             "amount": 100, "deadline": "2027-12-31", "district": ["No such district"]}
+        """})
+        self.assertContains(response, "Unknown or ambiguous district option")
+        self.assertFalse(Scholarship.objects.exists())
+
+    def test_non_authorized_staff_cannot_import(self):
+        from django.contrib.auth import get_user_model
+
+        staff = get_user_model().objects.create_user(username="staff", is_staff=True, password="test-password")
+        self.client.force_login(staff)
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+        self.assertEqual(self.client.post(self.url, {"json_text": "{}"}).status_code, 403)

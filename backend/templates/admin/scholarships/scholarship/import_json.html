@@ -1,0 +1,34 @@
+﻿{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{% url 'admin:scholarships_scholarship_changelist' %}">Scholarships</a> &rsaquo;
+  Import JSON
+</div>
+{% endblock %}
+
+{% block content %}
+<p>Import one scholarship. Eligibility lists accept existing option codes or names. Use dates in YYYY-MM-DD format.</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row"><input type="submit" value="Review scholarship" class="default"></div>
+</form>
+<details>
+  <summary>Example JSON</summary>
+  <pre>{
+  "name": "Future Scholars Award",
+  "provider": "Example Foundation",
+  "description": "Support for eligible students.",
+  "amount": "10000.00",
+  "deadline": "2027-06-30",
+  "state": ["KARNATAKA"],
+  "district": ["Dakshina Kannada"],
+  "minimum_percentage": 75,
+  "required_documents": [
+    {"name": "Income certificate", "is_mandatory": true}
+  ]
+}</pre>
+</details>
+{% endblock %}
