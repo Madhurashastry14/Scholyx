@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
@@ -33,6 +34,24 @@ class Course(NamedEligibilityOption):
 
 class Branch(NamedEligibilityOption):
 	pass
+
+
+def validate_study_years(value):
+    years = value if isinstance(value, list) else [value]
+    if any(not isinstance(year, str) or year not in Scholarship.YearOfStudy.values for year in years):
+        raise ValidationError("Select valid years of study.")
+    if len(years) != len(set(years)):
+        raise ValidationError("Select each year of study only once.")
+    if "any" in years and len(years) > 1:
+        raise ValidationError("Select Any year on its own.")
+
+
+def study_year_filter(year):
+    matches = Q(year_of_study=year)
+    # Valid selections contain at most one entry per year choice.
+    for index in range(len(Scholarship.YearOfStudy.choices)):
+        matches |= Q(**{f"year_of_study__{index}": year})
+    return matches
 
 
 class Scholarship(models.Model):
@@ -108,12 +127,7 @@ class Scholarship(models.Model):
 	district = models.ManyToManyField(District, blank=True, related_name="scholarships")
 	course = models.ManyToManyField(Course, blank=True, related_name="scholarships")
 	branch = models.ManyToManyField(Branch, blank=True, related_name="scholarships")
-	year_of_study = models.CharField(
-		max_length=12,
-		choices=YearOfStudy.choices,
-		null=True,
-		blank=True,
-	)
+	year_of_study = models.JSONField(null=True, blank=True, validators=[validate_study_years])
 	pwd = models.BooleanField(null=True, blank=True)
 	minority = models.BooleanField(null=True, blank=True)
 
@@ -153,22 +167,6 @@ class Scholarship(models.Model):
 				condition=Q(gender__isnull=True)
 				| Q(gender__in=("any", "female", "male", "other")),
 				name="scholarship_gender_valid",
-			),
-			models.CheckConstraint(
-				condition=Q(year_of_study__isnull=True)
-				| Q(
-					year_of_study__in=(
-						"any",
-						"1",
-						"2",
-						"3",
-						"4",
-						"5",
-						"6",
-						"postgraduate",
-					)
-				),
-				name="scholarship_year_valid",
 			),
 		]
 

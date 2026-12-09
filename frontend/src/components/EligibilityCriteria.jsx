@@ -70,10 +70,11 @@ function EligibilityCriteria({ scholarship }) {
     { label: "Branch", value: formatList(scholarship.branch) },
     {
       label: "Year of study",
-      value: scholarship.year_of_study
-        ? YEAR_LABELS[scholarship.year_of_study] ||
-          scholarship.year_of_study
-        : "",
+      value: [scholarship.year_of_study]
+        .flat()
+        .filter(Boolean)
+        .map((year) => YEAR_LABELS[year] || year)
+        .join(", "),
     },
     {
       label: "Students with disabilities",

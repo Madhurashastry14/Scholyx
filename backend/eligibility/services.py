@@ -348,29 +348,38 @@ def check_branch(scholarship, student):
 
 
 def check_year_of_study(scholarship, student):
-    required_year = scholarship.year_of_study
+    value = scholarship.year_of_study
+    required_years = value if isinstance(value, list) else [value] if value else []
     student_year = student.year_of_study
 
-    if required_year is None or required_year == "any":
+    if not required_years or "any" in required_years:
         return {
             "status": "not_applicable",
             "reason": "No specific year-of-study restriction.",
         }
 
-    if required_year == "postgraduate":
-        postgraduate_courses = {"ME_MTECH", "MSC", "MCA", "MBA"}
+    accepts_postgraduate = "postgraduate" in required_years
+    postgraduate_courses = {"ME_MTECH", "MSC", "MCA", "MBA"}
 
-        if not student.course:
-            return {
-                "status": "unknown",
-                "reason": "Student course has not been provided.",
-            }
+    if str(student_year) in required_years:
+        return {
+            "status": "passed",
+            "reason": f"Student is in year {student_year}, as required.",
+        }
 
-        if student.course in postgraduate_courses:
-            return {
-                "status": "passed",
-                "reason": "Student is enrolled in a postgraduate course.",
-            }
+    if accepts_postgraduate and student.course in postgraduate_courses:
+        return {
+            "status": "passed",
+            "reason": "Student is enrolled in a postgraduate course.",
+        }
+
+    if accepts_postgraduate and not student.course:
+        return {
+            "status": "unknown",
+            "reason": "Student course has not been provided.",
+        }
+
+    if required_years == ["postgraduate"]:
 
         return {
             "status": "failed",
@@ -383,16 +392,13 @@ def check_year_of_study(scholarship, student):
             "reason": "Student year of study has not been provided.",
         }
 
-    if student_year == int(required_year):
-        return {
-            "status": "passed",
-            "reason": f"Student is in year {student_year}, as required.",
-        }
+    if len(required_years) == 1:
+        reason = f"Required year: {required_years[0]}; student year: {student_year}."
+    else:
+        accepted = ", ".join(required_years)
+        reason = f"Accepted years of study: {accepted}. Student year: {student_year}."
 
-    return {
-        "status": "failed",
-        "reason": f"Required year: {required_year}; student year: {student_year}.",
-    }
+    return {"status": "failed", "reason": reason}
 
 
 def check_pwd(scholarship, student):

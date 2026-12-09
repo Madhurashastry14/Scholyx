@@ -5,7 +5,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Category, Course, Scholarship, State
+from .models import Category, Course, Scholarship, State, study_year_filter
 from .serializers import (
     ScholarshipListSerializer,
     ScholarshipQuerySerializer,
@@ -66,7 +66,7 @@ class ScholarshipListView(generics.ListAPIView):
 
         year_of_study = filters.get("year_of_study")
         if year_of_study is not None:
-            scholarships = scholarships.filter(year_of_study=year_of_study)
+            scholarships = scholarships.filter(study_year_filter(year_of_study))
 
         return scholarships.distinct().prefetch_related(
             "category",

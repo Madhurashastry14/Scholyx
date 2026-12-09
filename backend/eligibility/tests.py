@@ -291,6 +291,14 @@ class EligibilityServiceTests(TestCase):
         self.assertEqual(result["criteria"]["branch"]["status"], "passed")
         self.assertEqual(result["overall_status"], "eligible")
 
+    def test_student_can_match_any_of_the_accepted_years(self):
+        self.scholarship.year_of_study = ["1", "3"]
+        for year, expected in ((1, "passed"), (3, "passed"), (2, "failed")):
+            with self.subTest(year=year):
+                self.student.year_of_study = year
+                result = evaluate_eligibility(self.scholarship, self.student)
+                self.assertEqual(result["criteria"]["year_of_study"]["status"], expected)
+
     def test_year_of_study_requirement_passes(self):
         self.scholarship.year_of_study = "3"
         self.scholarship.save()

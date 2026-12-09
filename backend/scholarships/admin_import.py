@@ -3,7 +3,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 
-from .models import Branch, Category, Course, District, State
+from .models import Branch, Category, Course, District, State, validate_study_years
 
 MAX_JSON_BYTES = 64 * 1024
 MAX_DOCUMENTS = 30
@@ -11,7 +11,7 @@ LOOKUPS = {"category": Category, "state": State, "district": District, "course":
 TEXT_FIELDS = ("name", "provider", "description", "deadline", "official_website", "application_url", "gender")
 NUMBER_FIELDS = (
     "amount", "minimum_percentage", "minimum_cgpa", "maximum_family_income",
-    "minimum_age", "maximum_age", "year_of_study",
+    "minimum_age", "maximum_age",
 )
 BOOLEAN_FIELDS = ("pwd", "minority")
 REQUIRED_FIELDS = ("name", "provider", "description", "amount")
@@ -82,7 +82,7 @@ def parse_scholarship_json(content):
 
     if not isinstance(data, dict):
         raise ValidationError("Import one scholarship as a JSON object.")
-    allowed = {*TEXT_FIELDS, *NUMBER_FIELDS, *BOOLEAN_FIELDS, *LOOKUPS, "required_documents", "id", "status"}
+    allowed = {*TEXT_FIELDS, *NUMBER_FIELDS, *BOOLEAN_FIELDS, *LOOKUPS, "required_documents", "id", "status", "year_of_study"}
     unexpected = data.keys() - allowed
     if unexpected:
         raise ValidationError(f"Unknown fields: {', '.join(sorted(unexpected))}.")
@@ -105,6 +105,15 @@ def parse_scholarship_json(content):
             raise ValidationError(f"{field} must be a number or text.")
         if value is not None:
             initial[field] = value
+
+    study_years = data.get("year_of_study")
+    if study_years is not None:
+        if isinstance(study_years, list):
+            study_years = [str(year) if type(year) is int else year for year in study_years]
+        elif type(study_years) is int:
+            study_years = str(study_years)
+        validate_study_years(study_years)
+        initial["year_of_study"] = study_years
 
     for field in BOOLEAN_FIELDS:
         if field in data:

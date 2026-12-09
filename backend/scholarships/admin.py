@@ -1,5 +1,6 @@
 from secrets import token_urlsafe
 
+from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
@@ -17,6 +18,7 @@ from .models import (
 	RequiredDocument,
 	Scholarship,
 	State,
+	study_year_filter,
 )
 
 
@@ -28,6 +30,38 @@ class RequiredDocumentInline(admin.TabularInline):
 		if hasattr(request, "scholarship_import"):
 			return len(request.scholarship_import["documents"])
 		return super().get_extra(request, obj, **kwargs)
+
+
+class ScholarshipAdminForm(forms.ModelForm):
+	year_of_study = forms.MultipleChoiceField(
+		choices=Scholarship.YearOfStudy.choices,
+		required=False,
+		widget=forms.CheckboxSelectMultiple,
+	)
+
+	class Meta:
+		model = Scholarship
+		fields = "__all__"
+
+	def clean_year_of_study(self):
+		years = self.cleaned_data["year_of_study"]
+		if len(years) == 1:
+			return years[0]
+		return years or None
+
+
+class StudyYearFilter(admin.SimpleListFilter):
+	title = "year of study"
+	parameter_name = "year_of_study"
+
+	def lookups(self, request, model_admin):
+		return Scholarship.YearOfStudy.choices
+
+	def queryset(self, request, queryset):
+		year = self.value()
+		if year in Scholarship.YearOfStudy.values:
+			return queryset.filter(study_year_filter(year))
+		return queryset
 
 
 @admin.register(Scholarship)
@@ -107,7 +141,8 @@ class ScholarshipAdmin(admin.ModelAdmin):
 		return super().response_add(request, obj, post_url_continue)
 
 	list_display = ("name", "provider", "amount", "display_deadline", "status")
-	list_filter = ("status", "gender", "year_of_study", "pwd", "minority")
+	form = ScholarshipAdminForm
+	list_filter = ("status", "gender", StudyYearFilter, "pwd", "minority")
 	search_fields = ("name", "provider")
 	filter_horizontal = ("category", "state", "district", "course", "branch")
 	date_hierarchy = "deadline"

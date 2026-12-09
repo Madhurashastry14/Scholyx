@@ -134,6 +134,20 @@ class ScholarshipAPITests(APITestCase):
             [self.active_scholarship.pk],
         )
 
+    def test_year_filter_matches_each_year_in_a_scholarship(self):
+        self.active_scholarship.year_of_study = ["1", "3"]
+        self.active_scholarship.save(update_fields=["year_of_study"])
+
+        for year in ("1", "3"):
+            with self.subTest(year=year):
+                matches = self.client.get(self.list_url, {"year_of_study": year})
+                self.assertEqual(
+                    [row["id"] for row in matches.data["results"]],
+                    [self.active_scholarship.pk],
+                )
+        self.assertEqual(self.client.get(self.list_url, {"year_of_study": "2"}).data["results"], [])
+        self.assertEqual(self.client.get(self.detail_url).data["year_of_study"], ["1", "3"])
+
     def test_listing_returns_only_active_scholarships(self):
         response = self.client.get(self.list_url)
 
@@ -505,6 +519,7 @@ class ScholarshipJSONImportTests(TestCase):
             "name": "Imported award", "provider": "Foundation", "description": "Scholarship under review",
             "amount": "50000.00", "deadline": "2027-12-31", "status": "active",
             "district": ["dakshina kannada"], "minimum_percentage": 75,
+            "year_of_study": [1, "3"],
             "required_documents": [{"name": "Marks sheet", "description": "Latest copy", "is_mandatory": False}],
         }
         changelist = self.client.get(reverse("admin:scholarships_scholarship_changelist"))
@@ -517,6 +532,7 @@ class ScholarshipJSONImportTests(TestCase):
         form = response.context["adminform"].form
         self.assertEqual(form.initial["district"], [district.pk])
         self.assertEqual(form.initial["minimum_percentage"], 75)
+        self.assertEqual(form.initial["year_of_study"], ["1", "3"])
         inline = response.context["inline_admin_formsets"][0].formset
         self.assertEqual(inline.forms[0].initial["name"], "Marks sheet")
         review_url = response.redirect_chain[-1][0]
@@ -524,6 +540,7 @@ class ScholarshipJSONImportTests(TestCase):
         post = {field: str(payload[field]) for field in ("provider", "description", "amount", "deadline")}
         post.update({
             "name": "Reviewed award", "district": [district.pk], "minimum_percentage": "75",
+            "year_of_study": ["1", "3"],
             "status": "active",
             "required_documents-TOTAL_FORMS": "1", "required_documents-INITIAL_FORMS": "0",
             "required_documents-0-name": "Marks sheet", "required_documents-0-description": "Latest copy",
@@ -537,6 +554,7 @@ class ScholarshipJSONImportTests(TestCase):
         self.assertEqual(scholarship.status, Scholarship.Status.DRAFT)
         self.assertEqual(scholarship.district.get(), district)
         self.assertEqual(scholarship.minimum_percentage, 75)
+        self.assertEqual(scholarship.year_of_study, ["1", "3"])
         document = scholarship.required_documents.get()
         self.assertEqual(document.name, "Marks sheet")
         self.assertFalse(document.is_mandatory)
@@ -573,6 +591,14 @@ class ScholarshipJSONImportTests(TestCase):
 
         changelist = self.client.get(reverse("admin:scholarships_scholarship_changelist"))
         self.assertContains(changelist, "No fixed deadline", count=2)
+
+    def test_import_rejects_invalid_year_in_array(self):
+        response = self.client.post(self.url, {"json_text": """
+            {"name": "Award", "provider": "Provider", "description": "Description",
+             "amount": 100, "year_of_study": ["1", "9"]}
+        """})
+        self.assertContains(response, "Select valid years of study.")
+        self.assertFalse(Scholarship.objects.exists())
 
     def test_invalid_json_and_missing_lookup_are_reported(self):
         response = self.client.post(self.url, {"json_text": "{"})
