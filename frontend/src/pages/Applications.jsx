@@ -20,7 +20,7 @@ const STATUS_OPTIONS = [
 ];
 
 function formatDate(value) {
-  if (!value) return "Not specified";
+  if (!value) return "No fixed deadline";
 
   const date = new Date(value);
 

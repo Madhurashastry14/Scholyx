@@ -110,6 +110,30 @@ class ScholarshipAPITests(APITestCase):
             kwargs={"pk": self.active_scholarship.pk},
         )
 
+    def test_undated_scholarship_is_listed_last_and_excluded_by_cutoff(self):
+        scholarship = Scholarship.objects.create(
+            name="Always open",
+            provider="Scholyx Foundation",
+            description="Applications are accepted year-round.",
+            amount=1000,
+            status=Scholarship.Status.ACTIVE,
+        )
+        results = self.client.get(self.list_url).data["results"]
+        self.assertEqual(
+            [(result["id"], result["deadline"]) for result in results],
+            [(self.active_scholarship.pk, "2027-06-30"), (scholarship.pk, None)],
+        )
+
+        detail = self.client.get(reverse("scholarship-detail", args=[scholarship.pk]))
+        self.assertEqual(detail.status_code, status.HTTP_200_OK)
+        self.assertIsNone(detail.data["deadline"])
+
+        filtered = self.client.get(self.list_url, {"deadline_before": "2027-06-30"})
+        self.assertEqual(
+            [result["id"] for result in filtered.data["results"]],
+            [self.active_scholarship.pk],
+        )
+
     def test_listing_returns_only_active_scholarships(self):
         response = self.client.get(self.list_url)
 
@@ -509,6 +533,7 @@ class ScholarshipJSONImportTests(TestCase):
         self.assertEqual(response.status_code, 302)
         scholarship = Scholarship.objects.get()
         self.assertEqual(scholarship.name, "Reviewed award")
+        self.assertEqual(scholarship.deadline.isoformat(), payload["deadline"])
         self.assertEqual(scholarship.status, Scholarship.Status.DRAFT)
         self.assertEqual(scholarship.district.get(), district)
         self.assertEqual(scholarship.minimum_percentage, 75)
@@ -518,6 +543,36 @@ class ScholarshipJSONImportTests(TestCase):
         self.assertEqual(self.client.get(reverse("scholarship-detail", args=[scholarship.pk])).status_code, 404)
         self.client.post(review_url, post)
         self.assertEqual(Scholarship.objects.count(), 1)
+
+    def test_can_import_null_or_omitted_deadline(self):
+        import json
+
+        for deadline_field in ({}, {"deadline": None}):
+            with self.subTest(deadline_field=deadline_field):
+                name = "Undated award with null" if deadline_field else "Undated award without field"
+                payload = {
+                    "name": name, "provider": "Provider", "description": "Description",
+                    "amount": 100, **deadline_field,
+                }
+                review = self.client.post(self.url, {"json_text": json.dumps(payload)}, follow=True)
+                self.assertEqual(review.status_code, 200)
+                self.assertFalse(review.context["adminform"].form.fields["deadline"].required)
+                review_url = review.redirect_chain[-1][0]
+
+                response = self.client.post(review_url, {
+                    "name": name, "provider": "Provider", "description": "Description",
+                    "amount": "100",
+                    "required_documents-TOTAL_FORMS": "0",
+                    "required_documents-INITIAL_FORMS": "0",
+                    "_save": "Save",
+                })
+                self.assertEqual(response.status_code, 302)
+                scholarship = Scholarship.objects.get(name=name)
+                self.assertIsNone(scholarship.deadline)
+                self.assertEqual(scholarship.status, Scholarship.Status.DRAFT)
+
+        changelist = self.client.get(reverse("admin:scholarships_scholarship_changelist"))
+        self.assertContains(changelist, "No fixed deadline", count=2)
 
     def test_invalid_json_and_missing_lookup_are_reported(self):
         response = self.client.post(self.url, {"json_text": "{"})

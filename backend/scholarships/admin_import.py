@@ -14,7 +14,7 @@ NUMBER_FIELDS = (
     "minimum_age", "maximum_age", "year_of_study",
 )
 BOOLEAN_FIELDS = ("pwd", "minority")
-REQUIRED_FIELDS = ("name", "provider", "description", "amount", "deadline")
+REQUIRED_FIELDS = ("name", "provider", "description", "amount")
 
 
 def unique_keys(pairs):

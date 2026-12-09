@@ -23,9 +23,7 @@ function ScholarshipCard({ scholarship }) {
   if (courseLabel) {
     details.push({ label: "Course", value: courseLabel });
   }
-  if (deadline) {
-    details.push({ label: "Deadline", value: deadline });
-  }
+  details.push({ label: "Deadline", value: deadline ?? "No fixed deadline" });
 
   return (
     <div className="scholarship-card">
@@ -44,16 +42,14 @@ function ScholarshipCard({ scholarship }) {
         {provider || "Scholarship Provider"}
       </p>
 
-      {details.length > 0 && (
-        <div className="card-details">
-          {details.map(({ label, value }) => (
-            <p key={label}>
-              <strong>{label}:</strong>{" "}
-              {value}
-            </p>
-          ))}
-        </div>
-      )}
+      <div className="card-details">
+        {details.map(({ label, value }) => (
+          <p key={label}>
+            <strong>{label}:</strong>{" "}
+            {value}
+          </p>
+        ))}
+      </div>
 
       <Link
         to={`/scholarships/${id}`}

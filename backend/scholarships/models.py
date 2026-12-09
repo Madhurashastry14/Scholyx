@@ -65,7 +65,7 @@ class Scholarship(models.Model):
 		decimal_places=2,
 		validators=[MinValueValidator(0.01)],
 	)
-	deadline = models.DateField()
+	deadline = models.DateField(null=True, blank=True)
 	official_website = models.URLField(blank=True)
 	application_url = models.URLField(blank=True)
 	status = models.CharField(
@@ -118,7 +118,7 @@ class Scholarship(models.Model):
 	minority = models.BooleanField(null=True, blank=True)
 
 	class Meta:
-		ordering = ("deadline", "name")
+		ordering = (F("deadline").asc(nulls_last=True), "name")
 		constraints = [
 			models.CheckConstraint(
 				condition=Q(amount__gt=0),

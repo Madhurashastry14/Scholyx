@@ -1,7 +1,8 @@
 
-from datetime import date, timedelta
+from datetime import timedelta
 
 from django.contrib.auth.models import User
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase, APIClient
 
@@ -27,7 +28,7 @@ class ApplicationAPITests(APITestCase):
             provider="Test Foundation",
             description="Scholarship for deserving students",
             amount=10000,
-            deadline=date.today() + timedelta(days=30),
+            deadline=timezone.localdate() + timedelta(days=30),
             status="active"
         )
 
@@ -50,8 +51,19 @@ class ApplicationAPITests(APITestCase):
             self.student
         )
 
+    def test_can_track_scholarship_without_deadline(self):
+        self.scholarship.deadline = None
+        self.scholarship.save(update_fields=["deadline"])
+
+        response = self.client.post(
+            self.list_url, {"scholarship": self.scholarship.pk}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(Application.objects.filter(scholarship=self.scholarship).exists())
+
     def test_cannot_track_expired_scholarship(self):
-        self.scholarship.deadline = date.today() - timedelta(days=1)
+        self.scholarship.deadline = timezone.localdate() - timedelta(days=1)
         self.scholarship.save(update_fields=["deadline"])
 
         response = self.client.post(
@@ -65,7 +77,7 @@ class ApplicationAPITests(APITestCase):
         self.assertEqual(Application.objects.count(), 0)
 
     def test_can_track_scholarship_on_its_deadline(self):
-        self.scholarship.deadline = date.today()
+        self.scholarship.deadline = timezone.localdate()
         self.scholarship.save(update_fields=["deadline"])
 
         response = self.client.post(

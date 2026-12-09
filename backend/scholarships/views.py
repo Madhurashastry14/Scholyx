@@ -49,6 +49,7 @@ class ScholarshipListView(generics.ListAPIView):
 
         deadline_before = filters.get("deadline_before")
         if deadline_before is not None:
+            # A cutoff only matches scholarships with a dated deadline.
             scholarships = scholarships.filter(deadline__lte=deadline_before)
 
         for field_name in ("course", "branch", "category", "state", "district"):

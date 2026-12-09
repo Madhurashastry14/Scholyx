@@ -37,7 +37,7 @@ function formatAmount(amount) {
 
 function formatDate(value) {
   if (!value) {
-    return "Not specified";
+    return "No fixed deadline";
   }
 
   const date = new Date(`${value}T00:00:00`);

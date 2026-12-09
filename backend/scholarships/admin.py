@@ -106,12 +106,16 @@ class ScholarshipAdmin(admin.ModelAdmin):
 			request.session.pop(self.import_session_key, None)
 		return super().response_add(request, obj, post_url_continue)
 
-	list_display = ("name", "provider", "amount", "deadline", "status")
+	list_display = ("name", "provider", "amount", "display_deadline", "status")
 	list_filter = ("status", "gender", "year_of_study", "pwd", "minority")
 	search_fields = ("name", "provider")
 	filter_horizontal = ("category", "state", "district", "course", "branch")
 	date_hierarchy = "deadline"
 	inlines = (RequiredDocumentInline,)
+
+	@admin.display(description="Deadline", ordering="deadline", empty_value="No fixed deadline")
+	def display_deadline(self, obj):
+		return obj.deadline
 
 	def formfield_for_dbfield(self, db_field, request, **kwargs):
 		field = super().formfield_for_dbfield(db_field, request, **kwargs)

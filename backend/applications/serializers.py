@@ -22,7 +22,7 @@ class ApplicationSerializer(serializers.ModelSerializer):
         ]
 
     def validate_scholarship(self, value):
-        if value.deadline < timezone.localdate():
+        if value.deadline is not None and value.deadline < timezone.localdate():
             raise serializers.ValidationError(
                 "This scholarship has expired and can no longer be tracked."
             )

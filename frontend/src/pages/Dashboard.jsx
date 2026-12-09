@@ -46,7 +46,7 @@ function parseDate(value) {
 
 function formatDate(value) {
   const date = parseDate(value);
-  if (!date) return "Not specified";
+  if (!date) return "No fixed deadline";
 
   return new Intl.DateTimeFormat("en-IN", {
     day: "numeric",
