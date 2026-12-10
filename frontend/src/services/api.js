@@ -202,6 +202,10 @@ export function updateProfile(profile, { signal } = {}) {
   });
 }
 
+export function checkCatalogEligibility({ signal } = {}) {
+  return authRequest("eligibility/", { signal });
+}
+
 export function checkScholarshipEligibility(scholarshipId, { signal } = {}) {
   return authRequest("eligibility/check/", {
     method: "POST",

@@ -721,6 +721,12 @@ function Profile() {
             </Link>
           )}
 
+          {returnTo?.pathname === "/eligibility" && (
+            <Link className="profile-return-link" to={returnTo}>
+              Return to eligibility checker
+            </Link>
+          )}
+
           {!returnTo && (
             <Link className="profile-return-link" to="/scholarships">
               Browse scholarships

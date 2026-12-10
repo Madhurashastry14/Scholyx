@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import About from "./pages/About";
 import Applications from "./pages/Applications";
 import Dashboard from "./pages/Dashboard";
+import CatalogEligibility from "./pages/CatalogEligibility";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile.jsx";
@@ -33,6 +34,15 @@ function App() {
           />
 
           <Route path="/about" element={<About />} />
+
+          <Route
+            path="/eligibility"
+            element={
+              <ProtectedRoute>
+                <CatalogEligibility />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/dashboard"

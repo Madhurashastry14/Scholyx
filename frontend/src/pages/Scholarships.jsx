@@ -1,6 +1,8 @@
 
 import "../styles/scholarships.css";
+import "../styles/eligibility.css";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ScholarshipCard from "../components/ScholarshipCard";
@@ -161,6 +163,9 @@ function Scholarships() {
           <p>
             Discover opportunities to support your education.
           </p>
+          <Link className="eligibility-check-button" to="/eligibility">
+            Check my eligibility
+          </Link>
         </section>
 
         <section className="scholarships-layout">

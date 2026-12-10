@@ -1,8 +1,13 @@
 
 from django.urls import path
-from .views import check_scholarship_eligibility, scholarship_eligibility
+from .views import (
+    catalog_eligibility,
+    check_scholarship_eligibility,
+    scholarship_eligibility,
+)
 
 urlpatterns = [
+    path("eligibility/", catalog_eligibility, name="catalog-eligibility"),
     path(
         "eligibility/check",
         check_scholarship_eligibility,

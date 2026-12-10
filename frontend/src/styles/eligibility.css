@@ -44,6 +44,11 @@
   opacity: 0.7;
 }
 
+.eligibility-recheck-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .eligibility-auth-note {
   margin-top: 9px;
   font-size: 11px;
@@ -313,6 +318,49 @@
 
 .eligibility-back-link:hover {
   text-decoration: underline;
+}
+
+.catalog-eligibility-results,
+.catalog-eligibility-group ul {
+  display: grid;
+  gap: 12px;
+}
+
+.catalog-eligibility-group {
+  border: 1px solid;
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.catalog-eligibility-group h2 {
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.catalog-eligibility-group ul {
+  list-style: none;
+}
+
+.catalog-eligibility-group li {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.catalog-eligibility-group details {
+  margin-top: 6px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.catalog-eligibility-group summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.catalog-eligibility-group details .eligibility-criteria-results {
+  margin-top: 10px;
 }
 
 .eligibility-check-button:focus-visible,

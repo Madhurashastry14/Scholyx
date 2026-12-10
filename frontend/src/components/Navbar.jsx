@@ -67,6 +67,15 @@ function Navbar() {
               Scholarships
             </NavLink>
             <NavLink
+              to="/eligibility"
+              className={({ isActive }) =>
+                `nav-link${isActive ? " nav-link-active" : ""}`
+              }
+              onClick={closeMenu}
+            >
+              Eligibility Checker
+            </NavLink>
+            <NavLink
               to="/applications"
               className={({ isActive }) =>
                 `nav-link${isActive ? " nav-link-active" : ""}`

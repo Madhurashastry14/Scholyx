@@ -41,6 +41,28 @@ def _eligibility_response(request, scholarship_id):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def catalog_eligibility(request):
+    try:
+        student = request.user.student_profile
+    except StudentProfile.DoesNotExist:
+        return Response(
+            {"detail": "Student profile not found."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    scholarships = Scholarship.objects.filter(
+        status=Scholarship.Status.ACTIVE,
+    ).prefetch_related("category", "state", "district", "course", "branch")
+
+    return Response({
+        "results": [
+            evaluate_eligibility(scholarship, student) for scholarship in scholarships
+        ],
+    })
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def scholarship_eligibility(request, scholarship_id):
     return _eligibility_response(request, scholarship_id)
 

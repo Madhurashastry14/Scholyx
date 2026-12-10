@@ -605,6 +605,49 @@ class ScholarshipEligibilityAPITests(APITestCase):
         )
         self.client.force_authenticate(user=self.user)
 
+    def test_catalog_checks_each_active_scholarship_with_the_same_rules(self):
+        def create_scholarship(name, **fields):
+            return Scholarship.objects.create(
+                name=name,
+                provider=self.scholarship.provider,
+                description=self.scholarship.description,
+                amount=self.scholarship.amount,
+                **fields,
+            )
+
+        ineligible = create_scholarship(
+            "Higher minimum percentage",
+            status=Scholarship.Status.ACTIVE,
+            minimum_percentage=Decimal("95.00"),
+        )
+        incomplete = create_scholarship(
+            "Requires CGPA",
+            status=Scholarship.Status.ACTIVE,
+            minimum_cgpa=Decimal("7.00"),
+        )
+        create_scholarship("Unavailable", status=Scholarship.Status.DRAFT)
+
+        response = self.client.get(reverse("catalog-eligibility"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        results = {result["scholarship_id"]: result for result in response.data["results"]}
+        self.assertEqual(
+            {key: value["overall_status"] for key, value in results.items()},
+            {
+                self.scholarship.id: "eligible",
+                ineligible.id: "ineligible",
+                incomplete.id: "incomplete",
+            },
+        )
+        self.assertEqual(results[self.scholarship.id], self.client.get(self.url).data)
+
+    def test_catalog_requires_authentication(self):
+        self.client.force_authenticate(user=None)
+
+        response = self.client.get(reverse("catalog-eligibility"))
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
     def test_fully_eligible_student_receives_criterion_results(self):
         today = date.today()
         self.student.date_of_birth = date(
