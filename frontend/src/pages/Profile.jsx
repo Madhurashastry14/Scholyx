@@ -1,8 +1,15 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import { ApiError, fetchProfile, updateProfile } from "../services/api.js";
+import { useAuth } from "../context/auth";
+import {
+  ApiError,
+  changeEmail,
+  fetchProfile,
+  updateProfile,
+} from "../services/api.js";
 import "../styles/profile.css";
 
 const PROFILE_FIELDS = [
@@ -193,35 +200,74 @@ function toProfilePayload(values) {
 
 function readProfileError(error) {
   const detail = error?.data?.detail;
+
   if (typeof detail === "string" && detail) {
     return detail;
   }
+
   if (error?.status === 0) {
     return "We couldn't reach the server. Check your connection and try again.";
   }
+
   if (error?.status >= 500) {
     return "The profile service is unavailable right now. Please try again.";
   }
+
   return "We couldn't save your profile. Check the information and try again.";
+}
+
+function readEmailError(error) {
+  const detail = error?.data?.detail;
+
+  if (typeof detail === "string" && detail) {
+    return detail;
+  }
+
+  if (error?.status === 0) {
+    return "We couldn't reach the server. Check your connection and try again.";
+  }
+
+  if (error?.status === 429) {
+    return "Too many requests. Please try again later.";
+  }
+
+  if (error?.status >= 500) {
+    return "Unable to update your email right now. Please try again later.";
+  }
+
+  return "We couldn't update your email. Please check the address and try again.";
 }
 
 function Profile() {
   const location = useLocation();
   const navigate = useNavigate();
   const returnTo = location.state?.from;
+  const { refreshProfile } = useAuth();
+
   const [values, setValues] = useState({});
+  const [currentEmail, setCurrentEmail] = useState("");
+  const [emailVerified, setEmailVerified] = useState(false);
+  const [newEmail, setNewEmail] = useState("");
+
   const [pageStatus, setPageStatus] = useState("loading");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("success");
+
   const [saving, setSaving] = useState(false);
+  const [emailSaving, setEmailSaving] = useState(false);
+
   const savingRef = useRef(false);
+  const emailSavingRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
+
     fetchProfile({ signal: controller.signal })
       .then((profile) => {
         if (!controller.signal.aborted) {
           setValues(toFormValues(profile));
+          setCurrentEmail(profile.email || "");
+          setEmailVerified(profile.email_verified === true);
           setPageStatus("ready");
         }
       })
@@ -229,6 +275,7 @@ function Profile() {
         if (controller.signal.aborted || error?.name === "AbortError") {
           return;
         }
+
         if (error instanceof ApiError && error.status === 401) {
           navigate("/login", {
             state: { from: returnTo || location },
@@ -236,6 +283,7 @@ function Profile() {
           });
           return;
         }
+
         setMessage(readProfileError(error));
         setMessageType("error");
         setPageStatus("error");
@@ -252,6 +300,7 @@ function Profile() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     if (savingRef.current) {
       return;
     }
@@ -262,6 +311,7 @@ function Profile() {
 
     try {
       const profile = await updateProfile(toProfilePayload(values));
+
       setValues(toFormValues(profile));
       setMessage("Your profile has been updated.");
       setMessageType("success");
@@ -273,6 +323,7 @@ function Profile() {
         });
         return;
       }
+
       setMessage(readProfileError(error));
       setMessageType("error");
     } finally {
@@ -281,13 +332,65 @@ function Profile() {
     }
   };
 
+  const handleEmailChange = async (event) => {
+    event.preventDefault();
+
+    if (emailSavingRef.current) {
+      return;
+    }
+
+    emailSavingRef.current = true;
+    setEmailSaving(true);
+    setMessage("");
+
+    try {
+      const response = await changeEmail(newEmail);
+
+      setCurrentEmail(response.email || newEmail.trim());
+      setEmailVerified(false);
+      setNewEmail("");
+
+      setMessage(
+        response.message ||
+          "Email updated. Please verify your new email address.",
+      );
+      setMessageType("success");
+
+      // Refresh the authenticated user's profile in the app.
+      try {
+        const updatedProfile = await refreshProfile();
+        setCurrentEmail(updatedProfile.email || newEmail.trim());
+        setEmailVerified(updatedProfile.email_verified === true);
+      } catch {
+        // The email change succeeded; a profile refresh can be retried later.
+      }
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        navigate("/login", {
+          state: { from: returnTo || location },
+          replace: true,
+        });
+        return;
+      }
+
+      setMessage(readEmailError(error));
+      setMessageType("error");
+    } finally {
+      emailSavingRef.current = false;
+      setEmailSaving(false);
+    }
+  };
+
   return (
     <div className="profile-page">
       <Navbar />
+
       <main className="profile-main">
         <section className="profile-card" aria-labelledby="profile-title">
           <span className="profile-eyebrow">STUDENT PROFILE</span>
+
           <h1 id="profile-title">Your profile</h1>
+
           <p className="profile-intro">
             Keep your details up to date to get accurate scholarship
             eligibility results. Only update information that applies to you.
@@ -307,6 +410,7 @@ function Profile() {
               Loading your profile…
             </p>
           )}
+
           {pageStatus === "error" && (
             <button
               type="button"
@@ -316,60 +420,128 @@ function Profile() {
               Try again
             </button>
           )}
+
           {pageStatus === "ready" && (
-            <form className="profile-form" onSubmit={handleSubmit}>
-              {PROFILE_FIELDS.map((field) => (
-                <div className="profile-field" key={field.name}>
-                  <label htmlFor={`profile-${field.name}`}>
-                    {field.label}
-                    {field.required && <span aria-hidden="true"> *</span>}
-                  </label>
-                  {field.options ? (
-                    <select
-                      id={`profile-${field.name}`}
-                      name={field.name}
-                      value={values[field.name] || ""}
-                      onChange={handleChange}
-                    >
-                      <option value="">Not provided</option>
-                      {field.options.map(([value, label]) => (
-                        <option key={value} value={value}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      id={`profile-${field.name}`}
-                      name={field.name}
-                      type={field.type}
-                      value={values[field.name] || ""}
-                      onChange={handleChange}
-                      required={field.required}
-                      min={field.min}
-                      max={field.max}
-                      step={field.step}
-                      autoComplete={
-                        field.name === "full_name" ? "name" : undefined
-                      }
-                    />
-                  )}
+            <>
+              <section className="profile-email-section">
+                <h2>Email address</h2>
+
+                <div className="profile-field">
+                  <label htmlFor="current-email">Current email</label>
+                  <input
+                    id="current-email"
+                    type="email"
+                    value={currentEmail}
+                    readOnly
+                    disabled
+                  />
                 </div>
-              ))}
-              <button
-                type="submit"
-                className="profile-button"
-                disabled={saving}
-              >
-                {saving ? "Saving profile…" : "Save Profile"}
-              </button>
-            </form>
+
+                <p className="profile-email-status">
+                  Verification status:{" "}
+                  <strong>
+                    {emailVerified ? "Verified" : "Not verified"}
+                  </strong>
+                </p>
+
+                <form
+                  className="profile-form"
+                  onSubmit={handleEmailChange}
+                >
+                  <div className="profile-field">
+                    <label htmlFor="new-email">New email address</label>
+                    <input
+                      id="new-email"
+                      type="email"
+                      value={newEmail}
+                      onChange={(event) => {
+                        setNewEmail(event.target.value);
+                        setMessage("");
+                      }}
+                      placeholder="Enter your new email address"
+                      autoComplete="email"
+                      required
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="profile-button"
+                    disabled={emailSaving || !newEmail.trim()}
+                  >
+                    {emailSaving ? "Updating email…" : "Change Email"}
+                  </button>
+                </form>
+
+                <p className="profile-intro">
+                  After changing your email, you must verify the new address.
+                  A verification link will be sent to it.
+                </p>
+              </section>
+
+              <hr />
+
+              <h2>Personal and academic details</h2>
+
+              <form className="profile-form" onSubmit={handleSubmit}>
+                {PROFILE_FIELDS.map((field) => (
+                  <div className="profile-field" key={field.name}>
+                    <label htmlFor={`profile-${field.name}`}>
+                      {field.label}
+                      {field.required && <span aria-hidden="true"> *</span>}
+                    </label>
+
+                    {field.options ? (
+                      <select
+                        id={`profile-${field.name}`}
+                        name={field.name}
+                        value={values[field.name] || ""}
+                        onChange={handleChange}
+                      >
+                        <option value="">Not provided</option>
+
+                        {field.options.map(([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        id={`profile-${field.name}`}
+                        name={field.name}
+                        type={field.type}
+                        value={values[field.name] || ""}
+                        onChange={handleChange}
+                        required={field.required}
+                        min={field.min}
+                        max={field.max}
+                        step={field.step}
+                        autoComplete={
+                          field.name === "full_name" ? "name" : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                ))}
+
+                <button
+                  type="submit"
+                  className="profile-button"
+                  disabled={saving}
+                >
+                  {saving ? "Saving profile…" : "Save Profile"}
+                </button>
+              </form>
+            </>
           )}
+
           {returnTo?.pathname?.startsWith("/scholarships/") && (
             <Link className="profile-return-link" to={returnTo}>
               Return to scholarship
             </Link>
           )}
+
           {!returnTo && (
             <Link className="profile-return-link" to="/scholarships">
               Browse scholarships
@@ -377,6 +549,7 @@ function Profile() {
           )}
         </section>
       </main>
+
       <Footer />
     </div>
   );

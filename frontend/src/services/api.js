@@ -202,6 +202,36 @@ export function updateProfile(profile, { signal } = {}) {
   });
 }
 
+// EMAIL VERIFICATION API
+
+// Verify email using the token received in the verification link.
+export function verifyEmail(token, { signal } = {}) {
+  return apiRequest("auth/verify-email/", {
+    method: "POST",
+    signal,
+    body: { token },
+  });
+}
+
+// Request another verification email.
+export function resendVerificationEmail({ signal } = {}) {
+  return authRequest("auth/resend-verification/", {
+    method: "POST",
+    signal,
+  });
+}
+
+// Change registered email and trigger re-verification.
+export function changeEmail(email, { signal } = {}) {
+  return authRequest("auth/change-email/", {
+    method: "POST",
+    signal,
+    body: {
+      email: typeof email === "string" ? email.trim() : "",
+    },
+  });
+}
+
 export function checkScholarshipEligibility(scholarshipId, { signal } = {}) {
   return authRequest("eligibility/check/", {
     method: "POST",
@@ -340,9 +370,6 @@ export function fetchScholarshipFilterOptions({ signal } = {}) {
   return apiRequest("scholarships/filter-options/", { signal });
 }
 
-
-
-
 /* APPLICATION TRACKING API */
 
 // Get applications belonging to the logged-in student
@@ -378,4 +405,3 @@ export function updateApplication(
     },
   );
 }
-

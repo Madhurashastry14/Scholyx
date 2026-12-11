@@ -50,3 +50,44 @@ class Application(models.Model):
 
     def __str__(self):
         return f"{self.student.username} - {self.scholarship.name}"
+
+
+class ScholarshipDeadlineReminder(models.Model):
+    student = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="deadline_reminders",
+    )
+
+    scholarship = models.ForeignKey(
+        Scholarship,
+        on_delete=models.CASCADE,
+        related_name="deadline_reminders",
+    )
+
+    deadline = models.DateField()
+
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    attempts = models.PositiveIntegerField(default=0)
+
+    last_error = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            UniqueConstraint(
+                fields=["student", "scholarship", "deadline"],
+                name="unique_student_scholarship_deadline_reminder",
+            )
+        ]
+
+    def __str__(self):
+        return (
+            f"Reminder: {self.student.username} - "
+            f"{self.scholarship.name} - {self.deadline}"
+        )

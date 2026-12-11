@@ -1,3 +1,6 @@
+
+import uuid
+
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
@@ -104,6 +107,9 @@ class StudentProfile(models.Model):
         related_name="student_profile",
     )
 
+    # Email verification status
+    email_verified = models.BooleanField(default=False)
+
     full_name = models.CharField(max_length=150)
     date_of_birth = models.DateField(null=True, blank=True)
     gender = models.CharField(
@@ -162,3 +168,21 @@ class StudentProfile(models.Model):
 
     def __str__(self):
         return self.full_name
+
+
+class EmailVerificationToken(models.Model):
+    student = models.ForeignKey(
+        StudentProfile,
+        on_delete=models.CASCADE,
+        related_name="email_verification_tokens",
+    )
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"Email verification token for {self.student.full_name}"

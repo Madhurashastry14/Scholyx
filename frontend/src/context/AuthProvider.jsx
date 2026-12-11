@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ApiError,
@@ -10,7 +11,7 @@ import { AuthContext } from "./auth.js";
 
 export function AuthProvider({ children }) {
   const [status, setStatus] = useState(() =>
-    readTokens() ? "loading" : "anonymous",
+    readTokens() ? "loading" : "anonymous"
   );
   const [user, setUser] = useState(null);
   const [notice, setNotice] = useState(null);
@@ -29,10 +30,14 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const profile = await fetchProfile({ signal: controller.signal });
+        const profile = await fetchProfile({
+          signal: controller.signal,
+        });
+
         if (controller.signal.aborted) {
           return;
         }
+
         setUser(profile);
         setStatus("authenticated");
       } catch (error) {
@@ -47,8 +52,6 @@ export function AuthProvider({ children }) {
           return;
         }
 
-        // Network trouble or a staff account without a student profile: the
-        // tokens are still valid, so keep the session and omit the name.
         setUser(null);
         setStatus("authenticated");
       }
@@ -63,10 +66,11 @@ export function AuthProvider({ children }) {
     await loginStudent(credentials);
 
     let profile = null;
+
     try {
       profile = await fetchProfile();
     } catch {
-      // Keep the session even if the profile call fails after a 200 login.
+      // Keep the session even if the profile call fails after login.
     }
 
     setUser(profile);
@@ -89,14 +93,30 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const refreshProfile = useCallback(async () => {
+    const profile = await fetchProfile();
+    setUser(profile);
+    return profile;
+  }, []);
+
   const clearNotice = useCallback(() => setNotice(null), []);
 
   const value = useMemo(
-    () => ({ status, user, notice, login, logout, clearNotice }),
-    [status, user, notice, login, logout, clearNotice],
+    () => ({
+      status,
+      user,
+      notice,
+      login,
+      logout,
+      clearNotice,
+      refreshProfile,
+    }),
+    [status, user, notice, login, logout, clearNotice, refreshProfile]
   );
 
   return (
-    <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
   );
 }

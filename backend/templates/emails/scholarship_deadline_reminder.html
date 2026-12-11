@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Deadline Reminder</title>
+</head>
+<body style="margin:0; padding:0; background:#f4f6fb; font-family:Arial,sans-serif;">
+    <div style="max-width:600px; margin:30px auto; padding:30px; background:#ffffff; border-radius:12px;">
+
+        <h1 style="color:#4f46e5; text-align:center;">Scholyx</h1>
+
+        <h2 style="color:#222;">Hello {{ student_name }},</h2>
+
+        <p style="color:#555; line-height:1.6;">
+            This is a friendly reminder that the application deadline
+            for the following scholarship is approaching.
+        </p>
+
+        <div style="background:#f4f4ff; padding:20px; border-radius:8px;">
+            <h2 style="color:#333;">{{ scholarship_name }}</h2>
+
+            <p><strong>Provider:</strong> {{ provider }}</p>
+            <p><strong>Amount:</strong> ₹{{ amount }}</p>
+            <p><strong>Deadline:</strong> {{ deadline|date:"d M Y" }}</p>
+
+            <p style="color:#dc2626; font-weight:bold;">
+                Only {{ remaining_days }} days remaining!
+            </p>
+        </div>
+
+        <p style="text-align:center; margin:30px 0;">
+            <a href="{{ details_url }}"
+               style="background:#4f46e5; color:#ffffff; padding:13px 24px;
+                      text-decoration:none; border-radius:6px; display:inline-block;">
+                View Scholarship
+            </a>
+        </p>
+
+        {% if application_url %}
+        <p>
+            Official application link:
+            <a href="{{ application_url }}">Apply here</a>
+        </p>
+        {% endif %}
+
+        <p style="color:#666; line-height:1.6;">
+            Don't miss this opportunity. Make sure to submit your application
+            before the deadline.
+        </p>
+
+        <p style="color:#555;">
+            Good luck!<br>
+            <strong>Team Scholyx</strong>
+        </p>
+
+    </div>
+</body>
+</html>

@@ -12,6 +12,7 @@ import Profile from "./pages/Profile.jsx";
 import Register from "./pages/Register";
 import Scholarships from "./pages/Scholarships";
 import ScholarshipDetails from "./pages/ScholarshipDetails";
+import VerifyEmail from "./pages/VerifyEmail.jsx";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
 
           <Route
             path="/scholarships"

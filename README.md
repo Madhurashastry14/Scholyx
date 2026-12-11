@@ -15,6 +15,11 @@ Finding suitable scholarships can be challenging because eligibility criteria va
 - 📅 Track application deadlines
 - 📄 View required documents
 - 🔖 Save relevant scholarships
+- 📧 Email verification during registration
+- 🔄 Resend verification emails
+- ✉️ Re-verification when a student changes their email address
+- ⏰ Automated scholarship deadline reminder emails
+- 🔔 Prevent duplicate deadline reminders
 
 ## 🛠️ Technology Stack
 
@@ -47,7 +52,9 @@ Scholyx/
 │   ├── config/
 │   ├── accounts/
 │   ├── scholarships/
+│   ├── applications/
 │   ├── eligibility/
+│   ├── templates/
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env
@@ -142,6 +149,95 @@ npm run dev
 ```
 
 Open the local URL displayed in the terminal, usually `http://localhost:5173/`.
+
+## 📧 Email Verification
+
+Scholyx provides an email verification mechanism to verify student email addresses.
+
+Features include:
+
+- A verification email is sent after student registration.
+- Verification links are time-limited and expire after 24 hours.
+- Students can request another verification email.
+- Invalid, expired, and already-used verification links are handled.
+- Changing an email address resets its verification status.
+- A new verification email is sent after an email address is changed.
+- Email verification status is available through the student profile API.
+
+### Gmail SMTP Configuration
+
+Configure the following environment variables in the backend `.env` file:
+
+```env
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=your_gmail_address
+EMAIL_HOST_PASSWORD=your_gmail_app_password
+DEFAULT_FROM_EMAIL=your_gmail_address
+FRONTEND_URL=http://localhost:5173
+```
+
+Use a Gmail App Password for SMTP authentication. Do not expose your credentials or commit the `.env` file to GitHub.
+
+## ⏰ Automated Scholarship Deadline Reminders
+
+Scholyx includes an automated reminder system that notifies students about upcoming scholarship deadlines.
+
+### Reminder Eligibility
+
+A reminder is sent only when:
+
+- The student's email address is verified.
+- The student has marked the scholarship as `INTERESTED`.
+- The scholarship status is `ACTIVE`.
+- The scholarship deadline is exactly two days away.
+- The student has a valid email address.
+
+### Reminder Email Details
+
+The reminder email includes:
+
+- Student name
+- Scholarship name
+- Scholarship provider
+- Scholarship amount
+- Application deadline
+- Remaining days
+- Scholarship details link
+- Official application link, when available
+
+### Duplicate Prevention
+
+A database record is maintained for each student, scholarship, and deadline combination to prevent duplicate reminders.
+
+Reminder attempts and email errors are also recorded.
+
+### Running the Reminder Command Manually
+
+Navigate to the backend directory and activate the virtual environment.
+
+Run:
+
+```bash
+python manage.py send_scholarship_deadline_reminders
+```
+
+### Daily Automatic Scheduling
+
+The reminder command can be scheduled to execute daily using Windows Task Scheduler.
+
+Configure the following:
+
+| Setting | Value |
+|---|---|
+| Program | Python virtual environment executable |
+| Arguments | `manage.py send_scholarship_deadline_reminders` |
+| Start in | Backend project directory |
+| Frequency | Daily |
+| Time | 8:00 AM |
+
+The scheduler must be configured on the machine hosting the backend, and the machine must be available for the scheduled execution.
 
 ## 🚧 Project Status
 
