@@ -136,3 +136,24 @@ class ScholarshipQuerySerializer(serializers.Serializer):
                 )
 
         return attrs
+
+
+class NaturalSearchSerializer(serializers.Serializer):
+    automatic = serializers.BooleanField(default=False, help_text="Prefer literal keyword matches for plain text.")
+    query = serializers.CharField(max_length=400, trim_whitespace=False)
+    filters = ScholarshipQuerySerializer(required=False)
+    page = serializers.IntegerField(min_value=1, default=1)
+    page_size = serializers.IntegerField(min_value=1, max_value=30, default=9)
+
+    def validate(self, attrs):
+        if set(self.initial_data) - set(self.fields):
+            raise serializers.ValidationError("Unsupported request fields.")
+        raw = self.initial_data.get("query")
+        if not isinstance(raw, str) or not any(c.isalpha() or c.isdigit() for c in raw):
+            raise serializers.ValidationError({"query": "Enter a search phrase."})
+        filters = self.initial_data.get("filters", {})
+        if set(filters) - set(self.fields["filters"].fields) or any(
+            len(str(value)) > 100 for value in filters.values()
+        ):
+            raise serializers.ValidationError({"filters": "Unsupported or oversized filter."})
+        return attrs

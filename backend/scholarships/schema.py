@@ -1,9 +1,9 @@
-from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view, extend_schema_field, inline_serializer
+from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema, extend_schema_view, extend_schema_field, inline_serializer
 from rest_framework import serializers as s
 
 from config.openapi import UNAUTHORIZED, detail, invalid, response
 from .models import Scholarship
-from .serializers import ScholarshipListSerializer, ScholarshipQuerySerializer, ScholarshipSerializer
+from .serializers import NaturalSearchSerializer, ScholarshipListSerializer, ScholarshipQuerySerializer, ScholarshipSerializer
 
 
 summary = {
@@ -91,4 +91,30 @@ options = extend_schema(
         }),
         401: UNAUTHORIZED,
     },
+)
+
+
+
+natural = extend_schema(
+    summary="Search active scholarships in natural language",
+    description="POST the same query and filters with the returned next or previous page number. "
+                "Structured constraints are mandatory. Degraded mode uses keyword fallback.",
+    request=NaturalSearchSerializer,
+    responses={200: inline_serializer(name="NaturalSearchResults", fields={
+        "query": s.CharField(), "search_mode": s.CharField(),
+        "interpreted_filters": s.DictField(), "student_attributes": s.DictField(),
+        "warnings": s.ListField(child=s.CharField()), "count": s.IntegerField(),
+        "next": s.IntegerField(allow_null=True), "previous": s.IntegerField(allow_null=True),
+        "results": ScholarshipListSerializer(many=True),
+    }), 400: invalid("query", "Check your conditions."), 503: detail("Natural language unavailable."),
+        404: detail("Invalid page."), 429: detail("Request throttled."), 401: UNAUTHORIZED},
+    examples=[
+        OpenApiExample("Query", request_only=True, value={"query": "Engineering above 25000", "page": 1}),
+        OpenApiExample("No matches", response_only=True, value={
+            "query": "Engineering above 25000", "search_mode": "structured",
+            "interpreted_filters": {"course": "B.E./B.Tech", "amount": [["gt", 25000]]},
+            "student_attributes": {}, "count": 0, "next": None, "previous": None,
+            "warnings": ["No scholarships match all conditions."], "results": [],
+        }),
+    ],
 )
