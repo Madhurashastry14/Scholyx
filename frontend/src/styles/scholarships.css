@@ -562,3 +562,27 @@
   background: #FEE2E2;
   color: #B91C1C;
 }
+
+
+.search-interpretation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.scholarship-search .clear-query, .scholarship-search .clear-query:hover {
+  background: transparent;
+  border: none;
+  color: var(--dark-teal);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.search-interpretation span {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--dark-teal);
+  padding: .45rem .8rem;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}

@@ -8,9 +8,11 @@ import Footer from "../components/Footer";
 import ScholarshipCard from "../components/ScholarshipCard";
 import ScholarshipFilters from "../components/ScholarshipFilters";
 import ActiveFilterChips from "../components/ActiveFilterChips";
-import { fetchScholarshipFilterOptions, fetchScholarships } from "../services/api";
+import { fetchScholarshipFilterOptions, fetchScholarships, fetchNaturalSearch } from "../services/api";
+import { describeSearch } from "../services/searchLabels";
 
 function Scholarships() {
+  const [interpretation, setInterpretation] = useState([]);
   const [scholarships, setScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -73,30 +75,34 @@ function Scholarships() {
 
   useEffect(() => {
     let ignore = false;
+    const controller = new AbortController();
 
     const loadScholarships = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const data = await fetchScholarships({
-          search: appliedSearch,
-          ...appliedFilters,
-          page,
-        });
+        setInterpretation([]);
+        const data = appliedSearch
+          ? await fetchNaturalSearch(appliedSearch, appliedFilters, page, controller.signal)
+          : await fetchScholarships({
+              ...appliedFilters,
+              page,
+            }, { signal: controller.signal });
 
         if (ignore) {
           return;
         }
 
+        setInterpretation(describeSearch(data));
         setScholarships(data.results || []);
         setTotalCount(data.count || 0);
         setTotalPages(
           Math.max(1, Math.ceil(data.count / 9))
         );
-      } catch {
+      } catch (failure) {
         if (!ignore) {
-          setError("Unable to load scholarships. Please try again.");
+          setError(failure.data?.query?.[0] || failure.data?.detail || "Unable to load scholarships. Please try again.");
         }
       } finally {
         if (!ignore) {
@@ -109,6 +115,7 @@ function Scholarships() {
 
     return () => {
       ignore = true;
+      controller.abort();
     };
   }, [appliedSearch, appliedFilters, page]);
 
@@ -202,15 +209,30 @@ function Scholarships() {
             >
               <input
                 type="search"
-                placeholder="Search by scholarship name or provider..."
+                aria-label="Scholarship search"
+                maxLength={400}
+                placeholder="Search by name, provider, or describe what you need"
                 value={searchInput}
                 onChange={(event) =>
                   setSearchInput(event.target.value)
                 }
               />
 
+              {(searchInput || appliedSearch) && (
+                <button type="button" className="clear-query" onClick={() => {
+                  setSearchInput("");
+                  setAppliedSearch("");
+                  setPage(1);
+                }}>Clear</button>
+              )}
               <button type="submit">Search</button>
             </form>
+
+            {!loading && !error && interpretation.length > 0 && (
+              <div className="search-interpretation" aria-live="polite">
+                {interpretation.map((label) => <span key={label}>{label}</span>)}
+              </div>
+            )}
 
             <ActiveFilterChips
               filters={appliedFilters}

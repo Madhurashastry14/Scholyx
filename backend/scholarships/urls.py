@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    NaturalSearchView,
     ScholarshipDetailView,
     ScholarshipFilterOptionsView,
     ScholarshipListView,
@@ -8,6 +9,7 @@ from .views import (
 
 
 urlpatterns = [
+    path("scholarships/nlp-search/", NaturalSearchView.as_view(), name="scholarship-nlp-search"),
     path(
         "scholarships/",
         ScholarshipListView.as_view(),

@@ -195,3 +195,12 @@ class RequiredDocument(models.Model):
 
 	def __str__(self):
 		return f"{self.name} ({self.scholarship})"
+
+
+class ScholarshipEmbedding(models.Model):
+    scholarship = models.OneToOneField(Scholarship, on_delete=models.CASCADE, related_name="embedding")
+    model_id = models.CharField(max_length=150)
+    dimension = models.PositiveIntegerField()
+    content_hash = models.CharField(max_length=64)
+    generated_at = models.DateTimeField(auto_now=True)
+    vector = models.BinaryField()

@@ -445,3 +445,16 @@ export function updateApplication(
   );
 }
 
+
+
+export function fetchNaturalSearch(query, filters, page, signal) {
+  return apiRequest("scholarships/nlp-search/", {
+    method: "POST",
+    signal,
+    timeout: 90000,
+    body: {
+      query, page, automatic: true,
+      filters: Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== "" && v != null)),
+    },
+  });
+}
