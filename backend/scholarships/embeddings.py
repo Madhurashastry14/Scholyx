@@ -93,7 +93,9 @@ def refresh(ids):
     try:
         rebuild(ids)
     except Exception:
-        logging.getLogger(__name__).warning("Index update failed. Run rebuild_scholarship_embeddings.")
+        logging.getLogger(__name__).exception(
+            "Index update failed for ids=%s. Run rebuild_scholarship_embeddings.", ids
+        )
     finally:
         connections.close_all()
 

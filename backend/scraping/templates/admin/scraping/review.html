@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/forms.css' %}">{% endblock %}
+{% block content %}
+{% if publication_blocked %}
+<p class="errornote">Local academic review only. Publication requires documented Buddy4Study authorization.</p>
+{% endif %}
+<p>{{ row.status }} · <a href="{{ row.source_url }}" target="_blank" rel="noopener noreferrer">{{ row.source }}</a>
+ · {{ row.external_id|default:"" }} · First imported {{ row.first_scraped }} · Last seen {{ row.last_scraped }}</p>
+{% if row.reviewed_by %}<p>{{ row.reviewed_by }} · {{ row.reviewed_at }}</p>{% endif %}
+{% if row.published_id %}<p><a href="{% url 'admin:scholarships_scholarship_change' row.published_id %}" target="_blank">Compare published award</a>. Approval replaces criteria and documents with the values below.</p>{% endif %}
+{% for warning in row.warnings %}<p class="errornote">{{ warning }}</p>{% endfor %}
+{{ row.raw_data.eligibility_text|linebreaks }}
+<details><summary>Original submission</summary><pre style="white-space:pre-wrap">{{ raw }}</pre></details>
+<details><summary>Normalized fields and eligibility states</summary><pre style="white-space:pre-wrap">{{ normalized }}</pre></details>
+{% if row.status == "APPROVED" %}{{ row.notes|linebreaks }}{% else %}
+<form method="post" novalidate>{% csrf_token %}
+<input type="hidden" name="revision" value="{{ request.POST.revision|default:row.revision }}">
+<fieldset class="module aligned"><h2>Proposed publication</h2>
+{{ award.as_p }}</fieldset>
+<fieldset class="module"><h2>Required documents</h2>
+{{ docs.management_form }}{{ docs.non_form_errors }}
+{% for doc in docs %}<div class="form-row">{{ doc.as_p }}</div>{% endfor %}
+</fieldset>
+<label for="notes">Review notes and warning resolutions</label>
+<textarea id="notes" name="notes" rows="4" cols="70">{{ request.POST.notes|default:row.notes }}</textarea>
+<p><label><input type="checkbox" name="verified"> I verified publication rights, source, dates, documents and every eligibility condition. Blank criteria are unrestricted. No unresolved or unsupported conditions remain.</label></p>
+<div class="submit-row">
+<button type="submit" name="decision" value="NEEDS_CORRECTION">Needs correction</button>
+<button type="submit" name="decision" value="REJECTED">Reject</button>
+{% if not publication_blocked %}
+<button class="default" type="submit" name="decision" value="APPROVED">Approve and publish</button>
+{% endif %}
+</div>
+<p>Only approval applies field edits. Other actions save notes only.</p>
+</form>{% endif %}
+{% endblock %}

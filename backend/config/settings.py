@@ -19,6 +19,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
+BUDDY4STUDY_PUBLICATION_AUTHORIZED = os.getenv("BUDDY4STUDY_PUBLICATION_AUTHORIZED") == "1"
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -51,7 +53,8 @@ INSTALLED_APPS = [
     'scholarships',
     'accounts',
     'eligibility',
-    'applications'
+    'applications',
+    'scraping'
 ]
 
 MIDDLEWARE = [
